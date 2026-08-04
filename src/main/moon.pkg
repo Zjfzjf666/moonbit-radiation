@@ -1,0 +1,9 @@
+import {
+  "zhangjunfen/radiation/src/lib",
+  "moonbitlang/core/math",
+}
+
+options(
+  "is-main": true,
+  target: { "all": { } },
+)

@@ -1,0 +1,32 @@
+name: MoonBit CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup MoonBit Toolchain
+        uses: hustcer/setup-moonbit@v1
+
+      - name: Verify Formatting
+        run: moon fmt --check
+
+      - name: Run Typecheck
+        run: moon check --deny-warn
+
+      - name: Run Unit Tests
+        run: moon test --deny-warn
+
+      - name: Generate Public Interfaces & Check diff
+        run: |
+          moon info
+          git diff --exit-code

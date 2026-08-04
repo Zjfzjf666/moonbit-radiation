@@ -1,0 +1,127 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhangjunfen/radiation/src/lib"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn buildup_factor_taylor(Double, Double, String) -> Double
+
+pub fn exponential_attenuation(Double, Double, Double) -> Double
+
+pub fn half_value_layer(Double) -> Double
+
+pub fn multi_layer_attenuation(Double, Array[ShieldingLayer], Double) -> Double
+
+pub fn run_simulation(MCConfig) -> MCResult
+
+pub fn tenth_value_layer(Double) -> Double
+
+// Errors
+
+// Types and methods
+pub(all) struct HistoryStep {
+  position : Vector3
+  energy : Double
+  weight : Double
+  event_type : InteractionType
+} derive(Eq, @debug.Debug)
+
+pub enum InteractionType {
+  Source
+  Photoelectric
+  Compton
+  PairProduction
+  Escape
+  Transmit
+} derive(Eq, @debug.Debug)
+
+pub(all) struct MCConfig {
+  source_energy : Double
+  layers : Array[ShieldingLayer]
+  num_histories : Int
+  batch_count : Int
+  seed : Int64
+  record_histories : Bool
+} derive(@debug.Debug)
+
+pub(all) struct MCResult {
+  transmission_fraction : Double
+  transmission_sem : Double
+  absorbed_fraction : Double
+  backscatter_fraction : Double
+  mean_transmitted_energy : Double
+  energy_deposition : Array[Double]
+  histories : Array[ParticleHistory]
+} derive(@debug.Debug)
+
+pub(all) struct Material {
+  name : String
+  density : Double
+  energy_grid : Array[Double]
+  mass_atten_total : Array[Double]
+  mass_photoelectric : Array[Double]
+  mass_compton : Array[Double]
+  mass_pair_prod : Array[Double]
+} derive(@debug.Debug)
+pub fn Material::air() -> Self
+pub fn Material::concrete() -> Self
+pub fn Material::find_by_name(String) -> Self?
+pub fn Material::get_compton_mu(Self, Double) -> Double
+pub fn Material::get_pair_prod_mu(Self, Double) -> Double
+pub fn Material::get_photoelectric_mu(Self, Double) -> Double
+pub fn Material::get_total_mu(Self, Double) -> Double
+pub fn Material::iron() -> Self
+pub fn Material::lead() -> Self
+pub fn Material::water() -> Self
+
+pub struct PRNG {
+  mut state : Int64
+} derive(Eq, @debug.Debug)
+pub fn PRNG::new(Int64) -> Self
+pub fn PRNG::next_double(Self) -> Double
+pub fn PRNG::next_int64(Self) -> Int64
+
+pub(all) struct Particle {
+  mut position : Vector3
+  mut direction : Vector3
+  mut energy : Double
+  weight : Double
+  mut status : ParticleStatus
+} derive(Eq, @debug.Debug)
+
+pub(all) struct ParticleHistory {
+  id : Int
+  steps : Array[HistoryStep]
+} derive(Eq, @debug.Debug)
+
+pub enum ParticleStatus {
+  Active
+  Absorbed
+  Transmitted
+  Backscattered
+} derive(Eq, @debug.Debug)
+
+pub(all) struct ShieldingLayer {
+  material : Material
+  thickness : Double
+} derive(@debug.Debug)
+
+pub(all) struct Vector3 {
+  x : Double
+  y : Double
+  z : Double
+} derive(Eq, @debug.Debug)
+pub fn Vector3::add(Self, Self) -> Self
+pub fn Vector3::dot(Self, Self) -> Double
+pub fn Vector3::length(Self) -> Double
+pub fn Vector3::new(Double, Double, Double) -> Self
+pub fn Vector3::normalize(Self) -> Self
+pub fn Vector3::scale(Self, Double) -> Self
+pub fn Vector3::zero() -> Self
+
+// Type aliases
+
+// Traits
+

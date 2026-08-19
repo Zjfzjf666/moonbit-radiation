@@ -23,6 +23,8 @@ MoonBit 实现的辐射输运、屏蔽分析与剂量估算库。项目面向可
 - 源与几何：单能和离散能谱、Co-60/Cs-137 预设、铅/铁/混凝土/水/空气材料、平板层、孔径、圆柱和射线盒相交。
 - 工程后处理：层内能量沉积、剂量换算、深度剂量曲线、网格计分、设计搜索、敏感性和不确定度传播。
 - 统计与质量：在线统计量、95% 置信区间、直方图、方差缩减辅助、能量平衡、概率守恒和输入审计。
+- 生产工作流：确定性任务分片、检查点恢复、独立重复实验、资源预算、校准、质量门禁和发布清单。
+- 三维场与仪器：网格梯度/拉普拉斯/剖面分析、检测器响应与死时间修正、ROI、峰值和 MDA 估算。
 - 输出：文本、Markdown、CSV 报告，以及可序列化的结构化结果。
 
 ## 快速开始
@@ -86,8 +88,14 @@ src/lib/
 ├── energy_analysis, sensitivity             能量响应、敏感性和参数扫描
 ├── variance_reduction, sampling_tools       抽样与方差缩减辅助
 ├── reporting, result_analysis, event_statistics 结果、事件和报告后处理
-├── presets, workflows, material_tools       可复现预设与工程工作流
-└── compatibility, uncertainty_models        旧 API 适配与不确定度模型
+├── production_types, numerical_methods       生产数据模型与数值算法
+├── source_library, detector_response         源项调度、谱响应、ROI 与死时间
+├── job_orchestration, workload_planning      分片、检查点、重复实验与资源规划
+├── field_analysis, field_metrics             三维网格投影、梯度、阈值和体积统计
+├── calibration_pipeline, quality_validation  校准诊断、验证用例与质量门禁
+├── reporting_extended, data_exports           CSV、Markdown 和运行清单导出
+├── presets, workflows, material_tools         可复现预设与工程工作流
+└── compatibility, uncertainty_models          旧 API 适配与不确定度模型
 
 src/main/                                    CLI 演示程序
 ```
@@ -100,19 +108,20 @@ src/main/                                    CLI 演示程序
 
 | 场景 | 工具链 | 历史数 | 终端透射 | SEM | 墙钟时间 | 处理速率 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| CLI native，5 cm Pb + 20 cm concrete，Co-60 | `moon 0.1.20260807` / `moonc v0.10.7` | 5,000 | 1.6000% | 0.1422% | 3,005.13 ms | 1,664 histories/s |
+| CLI native，5 cm Pb + 20 cm concrete，Co-60 | `moon 0.1.20260807` / `moonc v0.10.7` | 5,000 | 1.6000% | 0.1422% | 3,085.41 ms | 1,620.53 histories/s |
 
 测量命令为 `moon run src/main --target native`，墙钟时间包含 CLI 启动和增量构建，结果会随 CPU、缓存和工具链版本变化。该次运行的终端计数为 transmitted=80、absorbed=4,830、backscattered=90、cutoff=0；解析窄束值为 0.22519%，积累修正值为 1.24162%。
 
 ## 测试与边界覆盖
 
-当前原生回归为 127 个测试，结果为 127 passed / 0 failed。测试覆盖：
+当前原生回归为 133 个测试，结果为 133 passed / 0 failed。测试覆盖：
 
 - 空层、零厚度、负厚度、越界定位、平行射线和退化几何；
 - 空谱、重复谱线、零概率、极端能量、能量截止和非整除批次；
 - Compton 能量守恒、概率归一化、输运终止计数和虚拟碰撞计分；
 - 能量平衡、层内沉积、深度剂量、统计置信区间和不确定度传播；
-- CSV/Markdown 输出、旧 API 兼容转换、材料排序和响应曲线单调性。
+- CSV/Markdown 输出、旧 API 兼容转换、材料排序和响应曲线单调性；
+- 三维网格边界、谱 ROI、能量标定、时间窗口、任务分片、检查点和质量门禁。
 
 本地建议执行：
 

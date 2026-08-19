@@ -8,11 +8,77 @@ import {
 // Values
 pub fn absorbed_energy_fluence(Material, Double, Double, Double) -> Double
 
+pub fn absorbed_fraction(TransportResult) -> Double
+
+pub fn absorbed_power_watts(Double, Double) -> Double
+
+pub fn absorbed_source_energy(Array[DecayLine], Array[ShieldingLayer], Double) -> Double
+
+pub fn acceptance_metrics_report(ValidationReport, QualityReport, BenchmarkReport, TransportResult, Double, Double, Double) -> QualityReport
+
+pub fn acceptance_metrics_summary(ValidationReport, QualityReport, BenchmarkReport, Double) -> String
+
+pub fn acceptance_report(TransportJob, TransportResult, QualityReport, CheckpointState) -> String
+
+pub fn acceptance_score(ValidationReport, QualityReport, BenchmarkReport, Double) -> Double
+
+pub fn acceptance_score_gate(ValidationReport, QualityReport, BenchmarkReport, Double, Double) -> QualityGate
+
+pub fn active_pulse(Array[SourcePulse], Double) -> SourcePulse?
+
+pub fn active_pulse_count(Array[SourcePulse], Double) -> Int
+
+pub fn activity_at(Double, Double, Double) -> Double
+
+pub fn activity_samples_csv(Array[ActivitySample]) -> String
+
+pub fn activity_series(Double, Double, TimeWindow, Int) -> Array[ActivitySample]
+
+pub fn adaptive_energy_cutoff(TransportResult, Double) -> Double
+
+pub fn adaptive_history_request(Int, Double, Double) -> Int
+
+pub fn adaptive_replicates(TransportOptions, Double, Int) -> ReplicateSummary
+
+pub fn add_mesh_field(Mesh3D, Mesh3D, Double) -> Unit
+
+pub fn add_time_series(TimeDoseSeries, TimeDoseSeries, Int) -> TimeDoseSeries
+
+pub fn affine_series(Array[Double], Double, Double) -> Array[Double]
+
+pub fn aggregate_box_exit(Ray3D, Array[Box3D]) -> Double
+
 pub fn air_lead_collimator(Double, Double) -> Array[ShieldingLayer]
+
+pub fn all_positions_inside(Array[Vector3], Box3D) -> Bool
+
+pub fn allocate_energy_strata(Int, Array[Double], Array[Double]) -> Array[(Double, Int)]
+
+pub fn allowable_operating_hours(Double, Double, Double) -> Double
+
+pub fn analytic_benchmark_case(String, TransportOptions, Double) -> BenchmarkMeasurement
 
 pub fn analytical_absorbed_profile(Material, Double, Double, Int, Double) -> Array[(Double, Double)]
 
+pub fn angle_corrected_stack_transmission(Array[ShieldingLayer], Double, Double) -> Double
+
+pub fn annihilation_energy(Double) -> Double
+
+pub fn annihilation_lines() -> Array[DecayLine]
+
+pub fn annotate_candidates_with_dose(Array[OptimizationCandidate], Array[Double], Double) -> Array[OptimizationCandidate]
+
+pub fn annual_source_dose(Double, Double, Int, Double) -> Double
+
+pub fn annualize_daily_dose(Double, Int) -> Double
+
+pub fn annualize_occupancy_dose(Double, Double, Int, Double) -> Double
+
 pub fn anticipated_transmission_sem(Double, Int) -> Double
+
+pub fn apply_attenuation_calibration(Material, CalibrationResult) -> Material
+
+pub fn apply_protection_limit(ExposureReport, ProtectionLimit) -> ExposureReport
 
 pub fn apply_weight_window(Double, WeightWindow, PRNG) -> WeightedParticle
 
@@ -22,11 +88,63 @@ pub fn areal_attenuation_coefficient(Array[ShieldingLayer], Double) -> Double
 
 pub fn areal_density(Array[ShieldingLayer]) -> Double
 
+pub fn array_dot(Array[Double], Array[Double]) -> Double
+
+pub fn array_maximum(Array[Double]) -> Double
+
+pub fn array_mean(Array[Double]) -> Double
+
+pub fn array_median(Array[Double]) -> Double
+
+pub fn array_minimum(Array[Double]) -> Double
+
+pub fn array_norm(Array[Double]) -> Double
+
+pub fn array_quantile(Array[Double], Double) -> Double
+
+pub fn array_rms(Array[Double]) -> Double
+
+pub fn array_sum(Array[Double]) -> Double
+
+pub fn array_variance(Array[Double], Double) -> Double
+
+pub fn array_weighted_mean(Array[Double], Array[Double]) -> Double
+
+pub fn artifact_bundle_summary(TransportJob, QualityReport, BinnedSpectrum) -> String
+
+pub fn artifact_completeness_gate(Array[String]) -> QualityGate
+
+pub fn artifact_completeness_report(Array[String]) -> QualityReport
+
 pub fn assess_shielding(Array[ShieldingLayer], Double) -> ShieldingAssessment
+
+pub fn attenuate_spectrum(EnergySpectrum, Material, Double) -> EnergySpectrum
+
+pub fn attenuated_decay_lines(DecayScheme, Array[ShieldingLayer]) -> Array[DecayLine]
+
+pub fn attenuated_line_energy(Array[DecayLine], Material, Double) -> Double
+
+pub fn attenuated_lines(Array[DecayLine], Material, Double) -> Array[DecayLine]
+
+pub fn attenuation_derivative(Material, Double, Double) -> Double
+
+pub fn attenuation_length_cm(Material, Double) -> Double
+
+pub fn attenuation_lengths(Material, Double, Double) -> Double
+
+pub fn attenuation_log_slope(Material, Double, Double) -> Double
+
+pub fn attenuation_margin(Double, Double) -> Double
 
 pub fn attenuation_per_areal_density(Material, Double) -> Double
 
+pub fn attenuation_scan_gate(Material, Array[Double]) -> QualityGate
+
+pub fn attenuation_trend(Material, Array[Double], Double) -> RegressionModel
+
 pub fn audit_layers(Array[ShieldingLayer]) -> AuditReport
+
+pub fn audit_ledger_summary(TransportJob, TransportResult, QualityReport) -> String
 
 pub fn audit_material(Material) -> AuditReport
 
@@ -40,17 +158,139 @@ pub fn audit_transport_result(TransportResult) -> Bool
 
 pub fn average_deposit_fraction(Material, Double) -> Double
 
+pub fn average_pulse_activity(Array[SourcePulse]) -> Double
+
+pub fn backscatter_fraction(TransportResult) -> Double
+
+pub fn balanced_batch_sizes(Int, Int) -> Array[Int]
+
+pub fn batch_boundaries(Array[Int]) -> Array[Int]
+
+pub fn batch_convergence_report(Array[TransportResult], Double) -> ConfidenceInterval
+
+pub fn batch_index_for_history(Array[Int], Int) -> Int?
+
+pub fn batch_schedule_total(Array[Int]) -> Int
+
+pub fn batch_schedule_valid(Array[Int], Int) -> Bool
+
+pub fn batch_transmission_means(Array[TransportResult]) -> Array[Double]
+
+pub fn benchmark_budget_passes(BenchmarkReport, BenchmarkReport, Double) -> Bool
+
+pub fn benchmark_fastest(BenchmarkReport) -> BenchmarkMeasurement?
+
+pub fn benchmark_ledger(BenchmarkReport) -> Array[String]
+
 pub fn benchmark_markdown(BenchmarkReport) -> String
 
+pub fn benchmark_mean_throughput(BenchmarkReport) -> Double
+
+pub fn benchmark_measurement(String, TransportResult, Double) -> BenchmarkMeasurement
+
+pub fn benchmark_normalized_score(BenchmarkReport, Double) -> Double
+
+pub fn benchmark_quality_gate(BenchmarkReport, BenchmarkReport, Double) -> QualityGate
+
+pub fn benchmark_summary(BenchmarkReport) -> String
+
+pub fn benchmark_throughput_margin(BenchmarkReport, Double) -> Double
+
+pub fn benchmark_throughput_ratio(BenchmarkReport, BenchmarkReport) -> Double
+
+pub fn best_case_transmission(Array[ShieldingLayer], Array[Double]) -> Double
+
+pub fn best_replicate(ReplicateSummary) -> ReplicateResult?
+
+pub fn bisect_root((Double) -> Double, Double, Double, Double, Int) -> Double
+
+pub fn block_mean_interval(Array[Double], Int) -> ConfidenceInterval
+
+pub fn block_means(Array[Double], Int) -> Array[Double]
+
+pub fn bounded_exp(Double) -> Double
+
+pub fn box_surface_area(Box3D) -> Double
+
+pub fn box_surface_normal(Box3D, Vector3) -> Vector3
+
+pub fn box_volume(Box3D) -> Double
+
+pub fn branching_activity(Double, Double) -> Double
+
+pub fn bremsstrahlung_fraction(Material, Double, Double) -> Double
+
 pub fn bremsstrahlung_spectrum(Double, Double, Int) -> EnergySpectrum
+
+pub fn broaden_detector_spectrum(DetectorModel, EnergySpectrum, Double, Double, Double, Int) -> BinnedSpectrum
 
 pub fn buildup_factor_taylor(Double, Double, String) -> Double
 
 pub fn buildup_multiplier(Material, Double, Double) -> Double
 
+pub fn calibrate_spectrum_edges(BinnedSpectrum, CalibrationResult) -> BinnedSpectrum
+
+pub fn calibrated_bin_center(SpectrumBin, CalibrationResult) -> Double
+
+pub fn calibrated_peak_centroid(Array[(Double, Double)], Double) -> Double
+
+pub fn calibrated_response(RegressionModel, Double) -> Double
+
+pub fn calibrated_spectrum_profile(BinnedSpectrum, CalibrationResult) -> Array[(Double, Double)]
+
+pub fn calibration_csv(CalibrationResult) -> String
+
 pub fn calibration_energies() -> Array[Double]
 
+pub fn calibration_goodness_of_fit(Array[RegressionPoint], RegressionModel) -> Double
+
+pub fn calibration_is_physical(Array[RegressionPoint], RegressionModel, Double, Double) -> Bool
+
+pub fn calibration_point(Double, Double, Double, String) -> RegressionPoint
+
+pub fn calibration_prediction_interval(RegressionModel, Array[Double], Double, Double) -> (Double, Double)
+
+pub fn calibration_result_csv(CalibrationResult) -> String
+
+pub fn calibration_stability_score(Array[RegressionPoint]) -> Double
+
+pub fn calibration_summary(CalibrationResult) -> String
+
+pub fn candidate_cost(ShieldingDesign, Double, Double) -> Double
+
+pub fn candidate_dominates(OptimizationCandidate, OptimizationCandidate) -> Bool
+
+pub fn candidate_ledger(Array[OptimizationCandidate]) -> Array[String]
+
+pub fn candidate_mass(ShieldingDesign, Double) -> Double
+
+pub fn candidate_tradeoff(OptimizationCandidate, OptimizationCandidate) -> (Double, Double, Double)
+
+pub fn candidates_csv(Array[OptimizationCandidate]) -> String
+
+pub fn capabilities_csv() -> String
+
 pub fn cesium_137_point_source() -> SourceConfig
+
+pub fn channel_fraction(Material, Double, InteractionType) -> Double
+
+pub fn channel_to_energy(Double, Array[Double]) -> Double
+
+pub fn checkpoint_complete(CheckpointState, TransportJob) -> Bool
+
+pub fn checkpoint_for_results(TransportJob, Array[TransportResult]) -> CheckpointState
+
+pub fn checkpoint_manifest(TransportJob, CheckpointState) -> String
+
+pub fn checkpoint_progress(TransportJob, CheckpointState) -> Double
+
+pub fn checkpoint_quality_gate(TransportJob, CheckpointState) -> QualityGate
+
+pub fn checkpoint_remaining(TransportJob, CheckpointState) -> Int
+
+pub fn checkpoint_resumable(TransportJob, CheckpointState) -> Bool
+
+pub fn checkpoint_schedule(TransportJob, Int) -> Array[Int]
 
 pub fn choose_batch_count(Int, Int, Int) -> Int
 
@@ -60,13 +300,33 @@ pub fn choose_strongest_design(Array[ShieldingDesign]) -> ShieldingDesign?
 
 pub fn choose_thinnest_design(Array[ShieldingDesign], Double) -> ShieldingDesign?
 
+pub fn circular_detector_fraction(Double, Double) -> Double
+
+pub fn clamp_double(Double, Double, Double) -> Double
+
 pub fn clamp_probability(Double) -> Double
+
+pub fn clip_polyline_to_box(Array[Vector3], Box3D) -> Array[Vector3]
 
 pub fn clipped_aperture_area(RectangularAperture, Vector3, Vector3) -> Double
 
+pub fn closest_point_on_ray(Vector3, Ray3D) -> Vector3
+
+pub fn closest_point_on_segment(Vector3, Vector3, Vector3) -> Vector3
+
 pub fn cobalt_60_pencil_source() -> SourceConfig
 
+pub fn combine_decay_lines(Array[DecayLine], Array[DecayLine]) -> Array[DecayLine]
+
+pub fn combine_decay_schemes(DecayScheme, DecayScheme, Double) -> DecayScheme
+
 pub fn combine_spectra(EnergySpectrum, EnergySpectrum, Double, Double) -> EnergySpectrum
+
+pub fn combined_audit_ledger(ValidationReport, QualityReport) -> String
+
+pub fn combined_error_budget(ValidationReport, TransportResult) -> Double
+
+pub fn combined_error_budget_gate(ValidationReport, TransportResult, Double) -> QualityGate
 
 pub fn compare_analytical_models(Array[ShieldingLayer], Double) -> (Double, Double, Double)
 
@@ -74,15 +334,67 @@ pub fn compare_analytical_with_mc(Array[ShieldingLayer], Double, Int, Int64) -> 
 
 pub fn compare_materials(Array[Material], Double, Double) -> Array[MaterialMetric]
 
+pub fn completion_fraction(CheckpointState, TransportJob) -> Double
+
+pub fn completion_metric(JobSummary) -> Double
+
+pub fn composition_attenuation(Array[Material], Array[Double], Double) -> Double
+
+pub fn composition_checksum(Array[Material], Array[Double]) -> Double
+
+pub fn composition_curve(Array[Material], Array[Double], Array[Double]) -> Array[RegressionPoint]
+
+pub fn composition_effective_z(Array[Material], Array[Double]) -> Double
+
+pub fn composition_electron_density(Array[Material], Array[Double]) -> Double
+
+pub fn composition_fraction(Material, Array[Material], Array[Double]) -> Double
+
+pub fn composition_summary(Array[Material], Array[Double]) -> String
+
 pub fn compton_cosine_from_energies(Double, Double) -> Double
+
+pub fn compton_electron_energy(Double, Double) -> Double
 
 pub fn compton_recoil_energy(Double, Double) -> Double
 
 pub fn compton_scattered_energy(Double, Double) -> Double
 
+pub fn cone_solid_angle_fraction(Double) -> Double
+
 pub fn confidence_from_batches(Array[Double]) -> ConfidenceInterval
 
+pub fn confidence_interval_csv(ConfidenceInterval) -> String
+
+pub fn conservative_annual_limit(ProtectionLimit, Double) -> Double
+
+pub fn conservative_thermal_limit(Double, Double) -> Double
+
+pub fn conservative_thickness_limit(Double, Double) -> Double
+
+pub fn constant_dose_series(Double, TimeWindow, Int) -> TimeDoseSeries
+
+pub fn convergence_gate(OnlineStatistics, Double) -> Bool
+
+pub fn convergence_quality_report(Array[TransportResult], Double, Double) -> QualityReport
+
+pub fn correct_dead_time(Double, Double, DeadTimeModel) -> Double
+
+pub fn correct_nonparalyzable_rate(Double, Double) -> Double
+
+pub fn correct_paralyzable_rate(Double, Double) -> Double
+
+pub fn correlation(Array[Double], Array[Double]) -> Double
+
 pub fn cosine_between(Vector3, Vector3) -> Double
+
+pub fn count_summary(Double, Double, Double) -> CountSummary
+
+pub fn count_summary_line(CountSummary) -> String
+
+pub fn counts_in_window(BinnedSpectrum, EnergyWindow) -> Double
+
+pub fn covariance(Array[Double], Array[Double]) -> Double
 
 pub fn cross_section_snapshot(Material, Double) -> CrossSectionSnapshot
 
@@ -90,19 +402,103 @@ pub fn cross_section_snapshots(Double) -> Array[CrossSectionSnapshot]
 
 pub fn cumulative_spectrum_probability(EnergySpectrum, Double) -> Double
 
+pub fn cumulative_sum(Array[Double]) -> Array[Double]
+
+pub fn cumulative_time_series(Array[TimeDosePoint]) -> TimeDoseSeries
+
 pub fn cumulative_transmission(Array[ShieldingLayer], Double) -> Array[Double]
+
+pub fn curve_acceptance_gate(Array[RegressionPoint], RegressionModel, Double) -> QualityGate
+
+pub fn curve_monotonicity(Array[RegressionPoint], Bool) -> Double
 
 pub fn cutoff_fraction(TransportResult) -> Double
 
+pub fn cutoff_policy(TransportOptions, TransportResult, Double) -> TransportOptions
+
 pub fn cutoff_survival_weight(Double, Double) -> Double
+
+pub fn cycle_average_rate(Double, Double, Double) -> Double
+
+pub fn cylinder_surface_area(Cylinder3D) -> Double
+
+pub fn cylinder_surface_normal(Cylinder3D, Vector3) -> Vector3
+
+pub fn cylinder_volume(Cylinder3D) -> Double
+
+pub fn dead_time_count_budget(Double, Double, Double, DeadTimeModel) -> Double
+
+pub fn decay_constant(Double) -> Double
+
+pub fn decay_dose_series(Double, Double, TimeWindow, Int) -> TimeDoseSeries
+
+pub fn decay_energy_quantile(Array[DecayLine], Double) -> Double
+
+pub fn decay_line_quality_gate(Array[DecayLine]) -> QualityGate
+
+pub fn decay_scheme_americium_241() -> DecayScheme
+
+pub fn decay_scheme_cesium_137() -> DecayScheme
+
+pub fn decay_scheme_cobalt_60() -> DecayScheme
+
+pub fn decay_scheme_intensity(DecayScheme) -> Double
+
+pub fn decay_scheme_iridium_192() -> DecayScheme
+
+pub fn decay_scheme_markdown(DecayScheme) -> String
+
+pub fn decay_scheme_mean_energy(DecayScheme) -> Double
+
+pub fn decay_scheme_physical(DecayScheme) -> Bool
+
+pub fn decay_scheme_series(DecayScheme, Double, TimeWindow, Int) -> Array[ActivitySample]
+
+pub fn decay_scheme_spectrum(DecayScheme) -> EnergySpectrum
+
+pub fn decay_scheme_summary(DecayScheme) -> String
+
+pub fn decay_survival_fraction(Double, Double) -> Double
+
+pub fn decay_time_series(TimeDoseSeries, Double) -> TimeDoseSeries
+
+pub fn decayed_activity(Double, Double, Double) -> Double
 
 pub fn demo_transport_options(Int) -> TransportOptions
 
+pub fn density_adjusted_mix(Array[Material], Array[Double], Double, String) -> Material
+
+pub fn density_corrected_material(Material, Double) -> Material
+
+pub fn density_corrected_mu(Material, Double, Double) -> Double
+
 pub fn density_scenarios(Material, Double, Int, Int64) -> Array[Material]
+
+pub fn deposit_and_total(Mesh3D, Vector3, Double) -> Double
+
+pub fn deposit_history_events(Mesh3D, TransportHistory) -> Unit
+
+pub fn deposit_polyline(Mesh3D, Array[Vector3], Double) -> Unit
+
+pub fn deposit_transport_histories(Mesh3D, TransportResult) -> Unit
 
 pub fn deposition_by_event_type(TransportResult) -> Array[(InteractionType, Double)]
 
+pub fn deposition_checksum(TransportResult) -> Double
+
+pub fn deposition_limit_gate(TransportResult, Double) -> QualityGate
+
+pub fn deposition_per_absorbed(TransportResult) -> Double
+
 pub fn depth_for_transmission(Material, Double, Double) -> Double
+
+pub fn depth_profile_csv(Array[(Double, Double)]) -> String
+
+pub fn depth_threshold_crossing(Mesh3D, Double) -> Double?
+
+pub fn derivative_scan(Double, Double, Int, (Double) -> Double, Double) -> Array[RegressionPoint]
+
+pub fn derive_partition_seed(Int64, Int) -> Int64
 
 pub fn design_areal_density(ShieldingDesign) -> Double
 
@@ -114,25 +510,161 @@ pub fn design_meets_target(ShieldingDesign, Double) -> Bool
 
 pub fn design_result_text(DesignSearchResult) -> String
 
+pub fn design_satisfies_constraints(ShieldingDesign, Array[DesignConstraint], Double) -> Bool
+
 pub fn design_target(Double) -> Double
+
+pub fn design_thickness_sensitivity(ShieldingDesign, Double, Double) -> Array[SensitivityPoint]
+
+pub fn design_tolerance_range(ShieldingDesign, Double) -> (Double, Double)
 
 pub fn design_transmission_margin(ShieldingDesign, Double) -> Double
 
+pub fn detector_bin_count(BinnedSpectrum) -> Int
+
+pub fn detector_calibration_gate(CalibrationResult, Double) -> QualityGate
+
+pub fn detector_calibration_residuals(CalibrationResult, Array[Double], Array[Double]) -> Array[Double]
+
+pub fn detector_calibration_summary(CalibrationResult, BinnedSpectrum) -> String
+
+pub fn detector_channel_energy(CalibrationResult, Double) -> Double
+
+pub fn detector_count_budget(Array[DecayLine], DetectorModel, Material, Double, Double, Double) -> Double
+
+pub fn detector_count_fraction(Double, Double) -> Double
+
+pub fn detector_count_margin(Double, Double) -> Double
+
+pub fn detector_counts(BinnedSpectrum) -> Double
+
+pub fn detector_cv(BinnedSpectrum) -> Double
+
+pub fn detector_distance_table(Vector3, Array[Vector3]) -> Array[Double]
+
+pub fn detector_footprint(Vector3, Double, Double, Double) -> Box3D
+
+pub fn detector_geometric_weights(Vector3, Array[Vector3]) -> Array[Double]
+
+pub fn detector_ledger_report(BinnedSpectrum, Array[DetectorResponse], Double) -> QualityReport
+
+pub fn detector_ledger_summary(BinnedSpectrum, Array[DetectorResponse]) -> String
+
+pub fn detector_live_time(BinnedSpectrum) -> Double
+
+pub fn detector_live_time_gate(BinnedSpectrum) -> QualityGate
+
+pub fn detector_live_time_margin(BinnedSpectrum, Double) -> Double
+
+pub fn detector_mda(BinnedSpectrum, EnergyWindow, Double, Double, Double) -> Double
+
+pub fn detector_mda_gate(BinnedSpectrum, EnergyWindow, Double, Double, Double, Double) -> QualityGate
+
+pub fn detector_mean_energy(BinnedSpectrum) -> Double
+
+pub fn detector_metric_line(BinnedSpectrum) -> String
+
+pub fn detector_peak_count(BinnedSpectrum, Double) -> Int
+
+pub fn detector_policy_label(Double) -> String
+
+pub fn detector_quality(BinnedSpectrum) -> Double
+
+pub fn detector_quality_report(DetectorModel, Material, BinnedSpectrum, CalibrationResult, Double) -> QualityReport
+
+pub fn detector_quality_summary(QualityReport, BinnedSpectrum) -> String
+
+pub fn detector_rate(BinnedSpectrum) -> Double
+
+pub fn detector_real_time(BinnedSpectrum) -> Double
+
+pub fn detector_resolution_sigma(DetectorModel, Double) -> Double
+
+pub fn detector_response(DetectorModel, Material, Double, Double) -> DetectorResponse
+
+pub fn detector_response_csv(Array[DetectorResponse]) -> String
+
+pub fn detector_response_line(DetectorModel, Material, Double, Double) -> String
+
+pub fn detector_response_table(DetectorModel, Material, Array[Double], Double) -> Array[DetectorResponse]
+
+pub fn detector_spectrum_csv(BinnedSpectrum) -> String
+
+pub fn detector_spectrum_status(BinnedSpectrum) -> String
+
+pub fn detector_spectrum_summary(BinnedSpectrum) -> String
+
+pub fn detector_summary(DetectorModel) -> String
+
 pub fn direction_from_angles(Double, Double) -> Vector3
+
+pub fn distance_safety_factor(Double, Double) -> Double
+
+pub fn distance_to_ray(Vector3, Ray3D) -> Double
+
+pub fn distance_to_segment(Vector3, Vector3, Vector3) -> Double
+
+pub fn dominant_shielded_line(Array[DecayLine], Array[ShieldingLayer]) -> DecayLine?
+
+pub fn dominant_uncertainty(Array[Double]) -> Int?
+
+pub fn dose_budget_gate(DoseReport, Double, Double) -> QualityGate
+
+pub fn dose_budget_margin(DoseReport, Double, Double) -> Double
+
+pub fn dose_layer_profile(DoseReport) -> Array[(Double, Double)]
+
+pub fn dose_limit_fraction(Double, Double) -> Double
+
+pub fn dose_penalized_score(OptimizationCandidate, Double, Double) -> Double
+
+pub fn dose_policy_label(ExposureReport) -> String
 
 pub fn dose_profile_from_mesh(Mesh1D, Material, Double, Double, Int) -> DepthDoseProfile
 
 pub fn dose_rate_from_deposition(Double, Double, Double) -> Double
 
+pub fn dose_readiness_gate(TransportResult) -> QualityGate
+
+pub fn dose_reduction_ratio(DoseReport, DoseReport) -> Double
+
 pub fn dose_report_csv(DoseReport) -> String
+
+pub fn dose_thermal_quality(DoseReport, Double, Double, Double, Double) -> QualityReport
+
+pub fn dose_volume_histogram(Mesh3D, Int) -> Array[(Double, Double)]
+
+pub fn dose_volume_index(Mesh3D, Double) -> Double
+
+pub fn duration_margin(Double, Double) -> Double
+
+pub fn duty_cycle_average(TimeDoseSeries, TimeWindow) -> Double
+
+pub fn effective_atomic_number(Material) -> Double
+
+pub fn effective_dose(Double, Double) -> Double
+
+pub fn effective_stack_hvl(Array[ShieldingLayer], Double) -> Double
+
+pub fn electron_range_cm(Material, Double) -> Double
 
 pub let electron_rest_energy_mev : Double
 
+pub fn electron_stopping_power(Material, Double) -> Double
+
 pub fn emitted_histories(Double, Double, Double) -> Double
+
+pub fn emitted_photon_rate(Double, DecayScheme) -> Double
 
 pub fn energy_balance(TransportResult, Double) -> EnergyBalance
 
 pub fn energy_curve_csv(EnergyCurve) -> String
+
+pub fn energy_fluence_margin(Double, Double) -> Double
+
+pub fn energy_fluence_to_dose(Double, Material, Double) -> Double
+
+pub fn energy_from_mev(Double, EnergyUnit) -> Double
 
 pub fn energy_grid(EnergyScanConfig) -> Array[Double]
 
@@ -140,9 +672,33 @@ pub fn energy_joule_to_mev(Double) -> Double
 
 pub fn energy_mev_to_joule(Double) -> Double
 
+pub fn energy_robust_candidates(Material, Array[Double], Double, Double, DesignObjective, Array[DesignConstraint], Double) -> Array[OptimizationCandidate]
+
 pub fn energy_sensitivity(Array[ShieldingLayer], Double, Double) -> SensitivityPoint
 
+pub fn energy_to_channel(Double, Array[Double], Double, Double) -> Double
+
+pub fn energy_to_mev(Double, EnergyUnit) -> Double
+
+pub fn energy_triplet_candidates(Material, Array[Double], Double, Double, DesignObjective, Array[DesignConstraint], Double) -> Array[OptimizationCandidate]
+
+pub fn energy_weighted_probabilities(EnergySpectrum) -> Array[(Double, Double)]
+
+pub fn energy_weighted_profile(BinnedSpectrum) -> Array[(Double, Double)]
+
 pub fn energy_weighted_transmission(EnergySpectrum, Array[ShieldingLayer]) -> Double
+
+pub fn engineering_design_summary(ShieldingDesign, Double) -> String
+
+pub fn engineering_report_summary(DoseReport) -> String
+
+pub fn equivalent_dose(Double, Double) -> Double
+
+pub fn error_quality_gate_names(QualityReport) -> Array[String]
+
+pub fn estimate_job_seconds(TransportJob, Double, Double) -> Double
+
+pub fn estimate_result_memory_bytes(Int, Int, Int) -> Int64
 
 pub fn estimated_step_limit(Array[ShieldingLayer], Double, Double) -> Int
 
@@ -150,53 +706,277 @@ pub fn estimated_transmission_error(Double, Int) -> Double
 
 pub fn evaluate_design(Array[ShieldingLayer], Double, Double) -> ShieldingDesign
 
+pub fn evaluate_exposure(DoseScenario, Material, Double, Double) -> ExposureReport
+
 pub fn evaluate_material_grid(Material, Double, Double, Double, Double) -> Array[ShieldingDesign]
+
+pub fn evaluate_polynomial(Array[Double], Double) -> Double
 
 pub fn evaluate_two_material_grid(Material, Material, Double, Double, Double, Double, Double) -> Array[ShieldingDesign]
 
 pub fn event_depth_histogram(TransportResult, Double, Double, Int) -> Histogram
 
+pub fn event_depth_profile(Array[TransportHistory], Int, Double) -> Array[(Double, Double)]
+
+pub fn event_interaction_histogram(Array[TransportHistory]) -> Array[(InteractionType, Int)]
+
+pub fn expand_design_tolerance(ShieldingDesign, Double, Double) -> ShieldingDesign
+
+pub fn expected_channel_counts(Material, Double, Double, Double) -> (Double, Double, Double)
+
 pub fn expected_collision_count(Array[ShieldingLayer], Double) -> Double
 
+pub fn expected_compton_deposition(Double, Double) -> Double
+
 pub fn exponential_attenuation(Double, Double, Double) -> Double
+
+pub fn export_index(TransportJob, TransportResult) -> String
+
+pub fn exposure_physical(ExposureReport) -> Bool
+
+pub fn exposure_physical_gate(ExposureReport) -> QualityGate
+
+pub fn exposure_report_markdown(ExposureReport) -> String
+
+pub fn exposure_summary(ExposureReport) -> String
+
+pub fn extended_channel_probabilities(Material, Double) -> (Double, Double, Double, Double)
+
+pub fn extended_physics_summary(Material, Double, Double) -> String
+
+pub fn extended_quality_report(QualityReport, QualityReport, Double) -> QualityReport
+
+pub fn extended_quality_summary(QualityReport, Double) -> String
+
+pub fn extended_spectrum_transmission(EnergySpectrum, Array[ShieldingLayer], Double) -> Double
+
+pub fn failed_quality_gate_names(QualityReport) -> Array[String]
+
+pub fn feasible_candidate_count(OptimizationReport) -> Int
+
+pub fn field_average(Mesh3D) -> Double
+
+pub fn field_cell_count(Mesh3D) -> Int
+
+pub fn field_edge_center_ratio(Mesh3D) -> Double
+
+pub fn field_hotspot_score(Mesh3D, Double) -> Double
+
+pub fn field_integral(Mesh3D) -> Double
+
+pub fn field_maximum(Array[Double]) -> (Int, Double)
+
+pub fn field_maximum_margin(Mesh3D, Double) -> Double
+
+pub fn field_metric_line(Mesh3D) -> String
+
+pub fn field_occupancy_margin(Mesh3D, Double, Double) -> Double
+
+pub fn field_physical(Mesh3D) -> Bool
+
+pub fn field_physical_gate(Mesh3D) -> QualityGate
+
+pub fn field_policy_label(Double, Double) -> String
+
+pub fn field_review_report(Mesh3D, Double, Double) -> QualityReport
+
+pub fn field_score_fraction(Double, Double) -> Double
+
+pub fn field_score_iqr(Mesh3D) -> Double
+
+pub fn field_score_maximum(Mesh3D) -> Double
+
+pub fn field_score_mean(Mesh3D) -> Double
+
+pub fn field_score_spread(Mesh3D) -> Double
+
+pub fn field_score_sum(Mesh3D) -> Double
+
+pub fn field_statistics_extended_summary(Mesh3D) -> String
+
+pub fn field_status(Mesh3D) -> String
+
+pub fn field_summary(Mesh3D) -> String
+
+pub fn field_threshold_fraction(Mesh3D, Double) -> Double
+
+pub fn field_threshold_mask(Array[Double], Double) -> Array[Bool]
+
+pub fn field_threshold_summary(Mesh3D, Double) -> String
+
+pub fn field_top_decile(Mesh3D) -> Double
+
+pub fn field_uniformity(Mesh3D) -> Double
+
+pub fn field_volume(Mesh3D) -> Double
+
+pub fn filter_decay_lines(Array[DecayLine], EnergyWindow) -> Array[DecayLine]
+
+pub fn filter_dose_safe_candidates(Array[OptimizationCandidate], Double) -> Array[OptimizationCandidate]
 
 pub fn filter_spectrum(EnergySpectrum, Material, Double) -> EnergySpectrum
 
 pub fn filter_stack_spectrum(EnergySpectrum, Array[ShieldingLayer]) -> EnergySpectrum
 
+pub fn find_equal_attenuation_energy(Material, Material, Double, Double) -> Double
+
+pub fn find_sign_bracket(Array[(Double, Double)]) -> (Double, Double)?
+
+pub fn find_spectrum_peaks(BinnedSpectrum, Double) -> Array[(Double, Double)]
+
+pub fn fingerprints_stable(TransportJob, TransportResult) -> Bool
+
 pub fn finite_difference(Double, Double, Double, Double) -> Double
+
+pub fn finite_difference_sensitivity(Double, Double, Double) -> Double
+
+pub fn finite_or_zero(Double) -> Double
+
+pub fn first_difference(Array[Double]) -> Array[Double]
+
+pub fn first_energy_above_threshold(Array[Material], Array[Double], Array[Double], Double) -> Double?
+
+pub fn first_history_id_for_batch(Array[Int], Int) -> Int
 
 pub fn first_line_at_or_above(EnergySpectrum, Double) -> EnergyLine?
 
+pub fn fit_attenuation_scale(Material, Array[Double], Array[Double], Array[Double]) -> CalibrationResult
+
+pub fn fit_constant(Array[RegressionPoint]) -> RegressionModel
+
+pub fn fit_detector_energy_scale(Array[Double], Array[Double], Array[Double]) -> CalibrationResult
+
+pub fn fit_linear(Array[RegressionPoint]) -> RegressionModel
+
+pub fn fit_production_trend(Array[RegressionPoint], Bool) -> RegressionModel
+
+pub fn fit_quadratic(Array[RegressionPoint]) -> RegressionModel
+
+pub fn fit_response_curve(Array[RegressionPoint], Bool) -> RegressionModel
+
+pub fn fit_uniform_detector_calibration(Double, Double, Array[Double], Double) -> CalibrationResult
+
 pub fn fluence_from_energy_fluence(EnergySpectrum, Double) -> Double
+
+pub fn fluence_rate_to_dose_rate(Double, Material, Double) -> Double
 
 pub fn forced_collision_layers(Array[ShieldingLayer], Double) -> Array[(Double, Double)]
 
 pub fn forced_collision_transmission(Material, Double, Double) -> (Double, Double)
 
+pub fn gaussian_window_probability(Double, Double, EnergyWindow) -> Double
+
 pub fn geometric_buildup(Double, Int) -> Double
+
+pub fn geometric_efficiency(DetectorModel, Double) -> Double
+
+pub fn geometry_query_summary(Vector3, Array[Vector3]) -> String
+
+pub fn geometry_sampling_summary(Array[Vector3]) -> String
+
+pub fn golden_section_minimize((Double) -> Double, Double, Double, Double, Int) -> (Double, Double)
 
 pub fn half_value_layer(Double) -> Double
 
+pub fn heat_load_from_dose_report(DoseReport, Int, Double) -> Double
+
+pub fn heat_load_gy_per_second(Double, Double, Double) -> Double
+
+pub fn histories_for_memory(Int64, Int, Int) -> Int
+
 pub fn histories_for_sem(Double, Double) -> Int
+
+pub fn histories_for_target_sem(Double, Double) -> Int
 
 pub fn histories_with_compton(TransportResult) -> Int
 
+pub fn histories_with_interaction(Array[TransportHistory], InteractionType) -> Array[TransportHistory]
+
+pub fn history_conservation_gate(TransportResult) -> Bool
+
+pub fn history_coverage_gate(TransportResult, Double) -> QualityGate
+
+pub fn history_deposition_interval(Array[TransportHistory]) -> ConfidenceInterval
+
+pub fn history_deposition_values(Array[TransportHistory]) -> Array[Double]
+
+pub fn history_path_interval(Array[TransportHistory]) -> ConfidenceInterval
+
+pub fn history_path_values(Array[TransportHistory]) -> Array[Double]
+
+pub fn history_progress_schedule(TransportJob) -> Array[Int]
+
+pub fn hotspot_centers(Mesh3D, Double) -> Array[Vector3]
+
+pub fn hotspot_indices(Mesh3D, Double) -> Array[VoxelIndex]
+
+pub fn hotspot_occupancy_gate(Mesh3D, Double, Double) -> QualityGate
+
+pub fn hotspot_score(Mesh3D, Double) -> Double
+
+pub fn hotspot_volume_fraction(Mesh3D, Double) -> Double
+
 pub fn hvls_from_transmission(Double) -> Double
+
+pub fn inclusive_window(Double, Double) -> TimeWindow
+
+pub fn input_maintenance_report(Material, Array[ShieldingLayer], TransportOptions) -> QualityReport
+
+pub fn integrate_constant(Double, Double, Double) -> Double
+
+pub fn integrate_evaluator(Double, Double, Int, (Double) -> Double) -> Double
+
+pub fn integrate_klein_nishina(Double, Int) -> Double
+
+pub fn integrate_material_attenuation(Material, Array[Double]) -> Double
+
+pub fn integrate_mesh_segment(Mesh3D, Vector3, Vector3, Int) -> Double
+
+pub fn integrate_simpson(Double, Double, Array[Double]) -> Double
+
+pub fn integrate_time_points(Array[TimeDosePoint]) -> Double
+
+pub fn integrate_time_window(TimeDoseSeries, TimeWindow) -> Double
 
 pub fn integrate_transmission_over_energy(Material, EnergyInterval, Double, Int) -> Double
 
+pub fn integrate_trapezoid(Array[(Double, Double)]) -> Double
+
+pub fn integrated_activity(Double, Double, TimeWindow) -> Double
+
+pub fn integrated_electron_range(Material, Double, Double, Int) -> Double
+
+pub fn integrated_emitted_energy(Double, DecayScheme, TimeWindow) -> Double
+
+pub fn integrated_scheme_dose(DecayScheme, Double, Material, Array[ShieldingLayer], Double, TimeWindow) -> Double
+
+pub fn integrated_source_energy(DecayScheme, Double, TimeWindow) -> Double
+
 pub fn interaction_fractions(InteractionTally) -> (Double, Double, Double)
+
+pub fn interaction_probability_gate(Material, Double) -> QualityGate
+
+pub fn interaction_probability_vector(Material, Double) -> Array[(InteractionType, Double)]
 
 pub fn interaction_tally_markdown(Array[InteractionTally]) -> String
 
 pub fn interpolate_curve(EnergyCurve, Double) -> Double
 
+pub fn interpolate_table(Array[(Double, Double)], Double) -> Double
+
+pub fn interpolate_time_series(TimeDoseSeries, Double) -> TimeDosePoint
+
+pub fn intersect_time_windows(TimeWindow, TimeWindow) -> TimeWindow?
+
 pub fn interval_average_mu(Material, EnergyInterval) -> Double
+
+pub fn intrinsic_efficiency(DetectorModel, Material, Double) -> Double
 
 pub fn inverse_square_fluence(Double, Double) -> Double
 
 pub fn inverse_square_rate(Double, Double, Double) -> Double
+
+pub fn inverse_square_safety_factor(Double, Double) -> Double
 
 pub fn inverse_square_scale(Double, Double, Double) -> Double
 
@@ -204,47 +984,483 @@ pub fn iron_concrete_wall(Double, Double) -> Array[ShieldingLayer]
 
 pub fn is_monotone_non_increasing(Array[Double]) -> Bool
 
+pub fn is_required_release_artifact(String) -> Bool
+
+pub fn job_completed(JobSummary) -> Bool
+
+pub fn job_completed_count(JobSummary) -> Int
+
+pub fn job_completion_fraction(Int, Int) -> Double
+
+pub fn job_cost_estimate(TransportJob, Double) -> Double
+
+pub fn job_elapsed(JobSummary) -> Double
+
+pub fn job_eta_seconds(TransportJob, Int, Double) -> Double
+
+pub fn job_fingerprint(TransportJob) -> String
+
+pub fn job_fits_memory(TransportJob, Int64, Int) -> Bool
+
+pub fn job_history_count(TransportJob) -> Int
+
+pub fn job_manifest_extended_summary(TransportJob, CheckpointState) -> String
+
+pub fn job_memory(TransportJob) -> Int64
+
+pub fn job_metric_line(TransportJob, JobSummary) -> String
+
+pub fn job_partition_count(TransportJob) -> Int
+
+pub fn job_partitions_csv(TransportJob) -> String
+
+pub fn job_policy_label(Int, Int) -> String
+
+pub fn job_progress(TransportJob, Int) -> Double
+
+pub fn job_provenance_table(TransportJob) -> Array[String]
+
+pub fn job_resource_status(QualityReport) -> String
+
+pub fn job_seconds(TransportJob, Double) -> Double
+
+pub fn job_standard_error(JobSummary) -> Double
+
+pub fn job_throughput(JobSummary) -> Double
+
+pub fn job_transmission(JobSummary) -> Double
+
 pub fn kerma_from_energy_fluence(Double, Double) -> Double
 
+pub fn klein_nishina_differential(Double, Double) -> Double
+
 pub fn klein_nishina_weight(Double, Double) -> Double
+
+pub fn layer_balance_index(Array[ShieldingLayer]) -> Double
 
 pub fn layer_deposition_fractions(TransportResult) -> Array[Double]
 
 pub fn layer_depth_dose_profile(TransportResult, Array[ShieldingLayer], Double, Double) -> DepthDoseProfile
 
+pub fn layer_dimensions_valid(Array[ShieldingLayer]) -> Bool
+
 pub fn layer_mass_grams(ShieldingLayer, Double) -> Double
 
 pub fn layer_optical_depths(Array[ShieldingLayer], Double) -> Array[Double]
+
+pub fn layered_cost_index(Array[ShieldingLayer], Double, Array[Double]) -> Double
 
 pub fn lead_concrete_wall(Double, Double) -> Array[ShieldingLayer]
 
 pub fn legacy_to_transport_result(MCResult, Int) -> TransportResult
 
+pub fn length_from_cm(Double, LengthUnit) -> Double
+
+pub fn length_to_cm(Double, LengthUnit) -> Double
+
+pub fn line_energy_conservation_gate(Array[DecayLine]) -> QualityGate
+
+pub fn line_roi_budget(Array[DecayLine], DetectorModel, EnergyWindow, Double, Double) -> Double
+
+pub fn line_spectrum_acquisition(Array[DecayLine], DetectorModel, Material, Double, Double, Double, Double, Double, Int) -> BinnedSpectrum
+
+pub fn line_window_fraction(DecayLine, DetectorModel, EnergyWindow) -> Double
+
+pub fn linear_attenuation_table(Material, Array[Double]) -> Array[(Double, Double)]
+
+pub fn linear_interpolate(Double, Double, Double, Double, Double) -> Double
+
 pub fn linear_mu_mm(Material, Double) -> Double
+
+pub fn lines_to_spectrum(Array[DecayLine]) -> EnergySpectrum
+
+pub fn log_transmission_margin(ShieldingDesign, Double) -> Double
+
+pub fn logarithmic_grid(Double, Double, Int) -> Array[Double]
+
+pub fn long_lived_maintenance_report(Material, Array[ShieldingLayer], Double) -> QualityReport
 
 pub fn low_discrepancy_energies(Double, Double, Int) -> Array[Double]
 
+pub fn lower_transmission_bound(Double, Double) -> Double
+
+pub fn maintenance_manifest(Material, Array[ShieldingLayer], TransportOptions) -> String
+
+pub fn maintenance_metrics_summary(Material, Array[ShieldingLayer]) -> String
+
+pub fn maintenance_score_gate(Material, Array[ShieldingLayer], Double) -> QualityGate
+
+pub fn make_benchmark_report(String, Array[TransportResult], Array[Double]) -> BenchmarkReport
+
+pub fn make_calibration_points(Array[Double], Array[Double], Array[Double]) -> Array[RegressionPoint]
+
 pub fn make_dose_report(TransportResult, Array[ShieldingLayer], Double, Double) -> DoseReport
+
+pub fn make_job_summary(TransportJob, TransportResult, Double) -> JobSummary
+
+pub fn make_optimization_candidate(ShieldingDesign, DesignObjective, Array[DesignConstraint], Double, Double, Double) -> OptimizationCandidate
+
+pub fn make_quality_gate(String, Bool, AuditSeverity, String) -> QualityGate
+
+pub fn make_time_dose_series(Array[TimeDosePoint]) -> TimeDoseSeries
+
+pub fn mass_attenuation_table(Material, Array[Double]) -> Array[(Double, Double)]
+
+pub fn mass_margin(ShieldingDesign, Double, Double) -> Double
+
+pub fn mass_normalized_dose(DoseReport) -> Array[(String, Double)]
+
+pub fn material_attenuation_sensitivity(Material, Array[Double], Double) -> Array[RegressionPoint]
+
+pub fn material_calibration_report(Material, Array[Double], Array[Double], Array[Double], Double) -> CalibrationResult
+
+pub fn material_channel_table(Material, Array[Double]) -> Array[(Double, CrossSectionBreakdown)]
+
+pub fn material_channels_nonnegative(Material) -> Bool
+
+pub fn material_density_response_sensitivity(Material, Double, Double) -> Double
 
 pub fn material_energy_designs(Material, Array[Double], Double, Double) -> Array[ShieldingDesign]
 
+pub fn material_energy_grid_increasing(Material) -> Bool
+
+pub fn material_maintenance_gate(Material) -> QualityGate
+
+pub fn material_maintenance_score(Material) -> Double
+
+pub fn material_physics_summary(Material, Double) -> String
+
+pub fn material_reference_cases(Material, Array[Double], Double, Double) -> Array[ValidationCase]
+
+pub fn material_release_safe(Material) -> Bool
+
+pub fn material_response_curve(Material, Double, Double, Int) -> Array[RegressionPoint]
+
 pub fn material_sensitivity(Array[ShieldingLayer], Double, Int, Material) -> SensitivityPoint
+
+pub fn material_sensitivity_quality(Material, Array[Double], Double) -> QualityReport
+
+pub fn material_sensitivity_summary(Material, Array[Double]) -> String
+
+pub fn material_status(Material) -> String
 
 pub fn material_summary(Material, Double) -> String
 
+pub fn material_table_completeness(Material) -> Double
+
+pub fn material_thickness_response_sensitivity(Material, Double, Double) -> Double
+
+pub fn material_transmission_curve(Material, Double, Double, Double, Int) -> Array[RegressionPoint]
+
+pub fn material_transmission_sensitivity(Material, Double, Array[Double], Double) -> Array[RegressionPoint]
+
+pub fn matrix2_apply(Matrix2, Double, Double) -> (Double, Double)
+
+pub fn matrix2_determinant(Matrix2) -> Double
+
+pub fn matrix2_identity() -> Matrix2
+
+pub fn matrix2_inverse(Matrix2) -> Matrix2?
+
+pub fn matrix3_apply(Matrix3, Vector3) -> Vector3
+
+pub fn matrix3_determinant(Matrix3) -> Double
+
+pub fn matrix3_identity() -> Matrix3
+
+pub fn matrix3_multiply(Matrix3, Matrix3) -> Matrix3
+
+pub fn maximize_evaluator(Double, Double, Int, (Double) -> Double) -> (Double, Double)
+
+pub fn maximum_compton_recoil(Double) -> Double
+
+pub fn maximum_curve_sensitivity(Array[RegressionPoint]) -> Double
+
+pub fn maximum_dose_rate(TimeDoseSeries) -> Double
+
+pub fn maximum_layer_dose(DoseReport) -> LayerDose?
+
+pub fn maximum_mesh_segment(Mesh3D, Vector3, Vector3, Int) -> Double
+
+pub fn maximum_partition_memory(TransportJob, Int) -> Int64
+
+pub fn maximum_partition_seconds(TransportJob, Double) -> Double
+
+pub fn maximum_relative_calibration_error(Array[RegressionPoint], RegressionModel) -> Double
+
 pub fn maximum_response_difference(Array[Double], Array[Double]) -> Double
+
+pub fn maximum_thermal_rise(TimeDoseSeries) -> Double
 
 pub fn mean_batch_size(Int, Int) -> Double
 
+pub fn mean_compton_deposition(Double, Int) -> Double
+
+pub fn mean_deposited_energy(Material, Double, Double) -> Double
+
+pub fn mean_mesh_segment(Mesh3D, Vector3, Vector3, Int) -> Double
+
+pub fn meets_energy_envelope(Array[ShieldingLayer], Array[Double], Double) -> Bool
+
+pub fn merge_detector_spectra(BinnedSpectrum, BinnedSpectrum) -> BinnedSpectrum
+
+pub fn merge_history_streams(Array[TransportHistory], Array[TransportHistory]) -> Array[TransportHistory]
+
+pub fn merge_quality_reports(QualityReport, QualityReport) -> QualityReport
+
+pub fn merge_result_array(Array[TransportResult]) -> TransportResult
+
+pub fn merge_source_lines(Array[DecayLine], Double) -> Array[DecayLine]
+
 pub fn merge_transport_results(TransportResult, TransportResult) -> TransportResult
+
+pub fn mesh_box_filter(Mesh3D, Int) -> Array[Double]
+
+pub fn mesh_ceiling(Mesh3D, Double) -> Mesh3D
+
+pub fn mesh_centroid(Mesh3D) -> Vector3
+
+pub fn mesh_comparison_summary(Mesh3D, Mesh3D) -> String
+
+pub fn mesh_correlation(Mesh3D, Mesh3D) -> Double
+
+pub fn mesh_count_above(Mesh3D, Double) -> Int
+
+pub fn mesh_depth_profile(Mesh3D, Int) -> Array[(Double, Double)]
+
+pub fn mesh_dose_rate(Mesh3D, Material, Double, Int) -> Array[Double]
+
+pub fn mesh_edge_center_ratio(Mesh3D) -> Double
+
+pub fn mesh_floor(Mesh3D, Double) -> Mesh3D
+
+pub fn mesh_fraction_above(Mesh3D, Double) -> Double
+
+pub fn mesh_from_samples(Vector3, Vector3, Int, Int, Int, Array[Vector3], Array[Double]) -> Mesh3D
+
+pub fn mesh_gradient(Mesh3D, VoxelIndex) -> Vector3
+
+pub fn mesh_improvement_map(Mesh3D, Mesh3D) -> Mesh3D
+
+pub fn mesh_interpolated_score(Mesh3D, Vector3) -> Double
+
+pub fn mesh_laplacian(Mesh3D, VoxelIndex) -> Double
+
+pub fn mesh_maximum_gate(Mesh3D, Double) -> QualityGate
+
+pub fn mesh_mean_score(Mesh3D) -> Double
+
+pub fn mesh_metrics_summary(Mesh3D) -> String
+
+pub fn mesh_nonzero_csv(Mesh3D, Double) -> String
+
+pub fn mesh_per_history(Mesh3D, Int) -> Array[Double]
+
+pub fn mesh_projection(Mesh3D, String) -> Array[Double]
+
+pub fn mesh_ray_integral(Mesh3D, Ray3D, Double, Int) -> Double
+
+pub fn mesh_rms_difference(Mesh3D, Mesh3D) -> Double
+
+pub fn mesh_score_cv(Mesh3D) -> Double
+
+pub fn mesh_score_histogram(Mesh3D, Int) -> Histogram
+
+pub fn mesh_score_iqr(Mesh3D) -> Double
+
+pub fn mesh_score_percentile(Mesh3D, Double) -> Double
+
+pub fn mesh_score_range(Mesh3D) -> (Double, Double)
+
+pub fn mesh_score_variance(Mesh3D) -> Double
+
+pub fn mesh_slice_xy(Mesh3D, Int) -> Array[Double]
+
+pub fn mesh_slice_xz(Mesh3D, Int) -> Array[Double]
+
+pub fn mesh_slice_yz(Mesh3D, Int) -> Array[Double]
+
+pub fn mesh_spatial_variance(Mesh3D) -> Vector3
+
+pub fn mesh_top_score_fraction(Mesh3D, Double) -> Double
+
+pub fn mesh_uniformity(Mesh3D) -> Double
+
+pub fn mesh_uniformity_gate(Mesh3D, Double) -> QualityGate
+
+pub fn mesh_value(Mesh3D, Int, Int, Int) -> Double
+
+pub fn mesh_volume_average(Mesh3D) -> Double
+
+pub fn mesh_volume_integral(Mesh3D) -> Double
+
+pub fn mesh_x_profile(Mesh3D) -> Array[(Double, Double)]
+
+pub fn mesh_y_profile(Mesh3D) -> Array[(Double, Double)]
+
+pub fn metric_abs(Double) -> Double
+
+pub fn metric_average(Double, Double) -> Double
+
+pub fn metric_bool_line(String, Bool) -> String
+
+pub fn metric_ceiling(Double, Double) -> Double
+
+pub fn metric_clamp(Double, Double, Double) -> Double
+
+pub fn metric_cube(Double) -> Double
+
+pub fn metric_exp(Double) -> Double
+
+pub fn metric_finite(Double) -> Double
+
+pub fn metric_floor(Double, Double) -> Double
+
+pub fn metric_from_percent(Double) -> Double
+
+pub fn metric_int_line(String, Int) -> String
+
+pub fn metric_interval_width(Double, Double) -> Double
+
+pub fn metric_is_negative(Double) -> Bool
+
+pub fn metric_is_positive(Double) -> Bool
+
+pub fn metric_is_zero(Double) -> Bool
+
+pub fn metric_limit_gate(String, Double, Double, AuditSeverity) -> QualityGate
+
+pub fn metric_log(Double) -> Double
+
+pub fn metric_margin(Double, Double) -> Double
+
+pub fn metric_max(Double, Double) -> Double
+
+pub fn metric_midpoint(Double, Double) -> Double
+
+pub fn metric_min(Double, Double) -> Double
+
+pub fn metric_near(Double, Double, Double) -> Bool
+
+pub fn metric_nonnegative(Double) -> Double
+
+pub fn metric_ordered(Double, Double) -> Bool
+
+pub fn metric_pass(Double, Double) -> Bool
+
+pub fn metric_percent(Double) -> Double
+
+pub fn metric_ppm(Double) -> Double
+
+pub fn metric_probability(Double) -> Double
+
+pub fn metric_ratio(Double, Double) -> Double
+
+pub fn metric_record(String, Double, Double) -> String
+
+pub fn metric_relative_difference(Double, Double) -> Double
+
+pub fn metric_rms_pair(Double, Double) -> Double
+
+pub fn metric_sign(Double) -> Int
+
+pub fn metric_square(Double) -> Double
+
+pub fn metric_status(Double, Double) -> String
+
+pub fn metric_summary_line(String, Double) -> String
+
+pub fn metric_to_kilo(Double) -> Double
+
+pub fn metric_to_mega(Double) -> Double
+
+pub fn metric_to_percent(Double) -> Double
+
+pub fn metric_valid(Double) -> Bool
+
+pub fn metric_weighted(Double, Double) -> Double
 
 pub let mev_to_joule : Double
 
+pub fn minimize_evaluator(Double, Double, Int, (Double) -> Double) -> (Double, Double)
+
+pub fn minimum_detectable_activity(Double, Double, Double, Double) -> Double
+
+pub fn minimum_detectable_activity_for_roi(CountSummary, Double, Double, Double) -> Double
+
+pub fn minimum_detectable_counts(Double, Double) -> Double
+
+pub fn missing_release_artifacts(Array[String]) -> Array[String]
+
 pub fn mix_materials(Array[Material], Array[Double], String, Double) -> Material
+
+pub fn mix_materials_by_volume(Material, Material, Double) -> Material
+
+pub fn mix_spectra(EnergySpectrum, EnergySpectrum, Double) -> EnergySpectrum
+
+pub fn mixed_emitted_rate(DecayScheme, Double) -> Double
+
+pub fn mixed_mean_energy(Array[DecayLine]) -> Double
+
+pub fn mixture_component_table(Array[Material], Array[Double], Double) -> Array[(String, Double)]
+
+pub fn mixture_interval_integral(Array[Material], Array[Double], Double, Double, Int) -> Double
+
+pub fn mixture_sensitivity_curve(Array[Material], Array[Double], Array[Double], Double) -> Array[RegressionPoint]
+
+pub fn mixture_thickness_for_target(Array[Material], Array[Double], Double, Double, Double, Double) -> Double
+
+pub fn mixture_transmission(Array[Material], Array[Double], Double, Double) -> Double
+
+pub fn most_likely_interaction(Material, Double) -> InteractionType
+
+pub fn moving_average(Array[Double], Int) -> Array[Double]
 
 pub fn multi_layer_attenuation(Double, Array[ShieldingLayer], Double) -> Double
 
+pub fn multilayer_deposited_energy(Array[ShieldingLayer], Double) -> Double
+
+pub fn multilayer_deposition_profile(Array[ShieldingLayer], Double) -> Array[(Double, Double)]
+
+pub fn nearest_box_hit(Ray3D, Array[Box3D]) -> RayHit?
+
+pub fn nearest_sphere_hit(Ray3D, Array[Sphere3D]) -> RayHit?
+
+pub fn nearly_equal(Double, Double, Double, Double) -> Bool
+
+pub fn next_partition_index(CheckpointState, TransportJob) -> Int?
+
+pub fn non_error_gate_fraction(QualityReport) -> Double
+
+pub fn normal_cdf(Double) -> Double
+
+pub fn normal_pdf(Double, Double, Double) -> Double
+
+pub fn normalize_decay_lines(Array[DecayLine]) -> Array[DecayLine]
+
+pub fn normalize_decay_scheme(DecayScheme) -> DecayScheme
+
+pub fn normalize_detector_spectrum(BinnedSpectrum, Double) -> BinnedSpectrum
+
 pub fn normalize_mesh_scores(Mesh1D, Int) -> Array[Double]
+
+pub fn normalize_profile(Array[(Double, Double)]) -> Array[(Double, Double)]
+
+pub fn normalize_response_curve(Array[RegressionPoint]) -> Array[RegressionPoint]
+
+pub fn normalize_result_deposition(TransportResult) -> TransportResult
+
+pub fn normalized_array(Array[Double]) -> Array[Double]
+
+pub fn normalized_material_mix(Array[Material], Array[Double], String) -> Material
+
+pub fn normalized_source_config(EnergySpectrum, Vector3, Vector3, BeamShape, Double) -> SourceConfig
+
+pub fn normalized_transport_uncertainty(TransportResult) -> Double
+
+pub fn numerical_scan_summary(Array[RegressionPoint]) -> String
+
+pub fn objective_score(ShieldingDesign, DesignObjective, Double, Double, Double) -> Double
 
 pub fn oblique_half_value_layer(Material, Double, Double) -> Double
 
@@ -252,65 +1468,441 @@ pub fn oblique_slab_path(Double, Double) -> Double
 
 pub fn oblique_stack_transmission(Array[ShieldingLayer], Double, Double) -> Double
 
+pub fn occupancy_adjusted_report(ExposureReport, Double) -> ExposureReport
+
+pub fn occupancy_scaled_dose(DoseReport, Double, Double) -> Double
+
+pub fn occupied_duty_cycle(Double, Double, Double) -> Double
+
+pub fn operational_limits_report(Mesh3D, BinnedSpectrum, ValidationReport) -> QualityReport
+
+pub fn operational_limits_summary(Mesh3D, BinnedSpectrum) -> String
+
+pub fn operational_status_line(Material, TransportResult, Mesh3D, BinnedSpectrum) -> String
+
+pub fn optical_depth_from_transmission(Double) -> Double
+
+pub fn optical_depth_uncertainty(Double, Double) -> Double
+
+pub fn optimization_markdown(OptimizationReport) -> String
+
+pub fn optimization_report(Array[OptimizationCandidate], DesignObjective, Int, Bool) -> OptimizationReport
+
+pub fn optimization_report_with_knee(Array[OptimizationCandidate], DesignObjective, Int) -> OptimizationReport
+
+pub fn optimization_summary(OptimizationReport) -> String
+
+pub fn optimization_workflow_summary(OptimizationReport) -> String
+
+pub fn optimize_energy_envelope(Material, Array[Double], Double, Double, Double, DesignObjective, Array[DesignConstraint], Double) -> OptimizationReport
+
+pub fn optimize_single_material(Material, Double, Double, Double, Double, DesignObjective, Array[DesignConstraint], Double, Double) -> OptimizationReport
+
+pub fn optimize_two_material(Material, Material, Double, Double, Double, Double, Double, DesignObjective, Array[DesignConstraint], Double, Double, Double) -> OptimizationReport
+
+pub fn order_layers_by_attenuation(Array[ShieldingLayer], Double) -> Array[ShieldingLayer]
+
+pub fn ordered_energy_window(Double, Double, String) -> EnergyWindow
+
 pub fn pair_production_allowed(Double) -> Bool
+
+pub fn pair_production_factor(Material, Double) -> Double
+
+pub fn pair_profile_csv(String, String, Array[(Double, Double)]) -> String
+
+pub fn pair_secondary_energies(Double, Double) -> (Double, Double)
+
+pub fn pair_secondary_source(Material, Double, Double) -> Array[DecayLine]
+
+pub fn parameter_scan(Double, Double, Int, (Double) -> Double) -> Array[RegressionPoint]
+
+pub fn pareto_by_mass(Array[OptimizationCandidate]) -> Array[OptimizationCandidate]
+
+pub fn pareto_front(Array[OptimizationCandidate]) -> Array[OptimizationCandidate]
+
+pub fn partition_histories(Int, Int, Int64) -> Array[JobPartition]
+
+pub fn partition_memory_estimates(TransportJob, Int) -> Array[Int64]
+
+pub fn partition_options(TransportJob, JobPartition) -> TransportOptions
+
+pub fn partition_progress(TransportJob, CheckpointState) -> Array[(Int, Int, Double)]
+
+pub fn partition_time_estimates(TransportJob, Double) -> Array[Double]
+
+pub fn partitions_from_schedule(Array[Int], Int64) -> Array[JobPartition]
 
 pub fn path_by_status(TransportResult) -> Array[(ParticleStatus, Double)]
 
+pub fn peak_centroid_residual(Double, Double) -> Double
+
+pub fn peak_fwhm(BinnedSpectrum, Int) -> Double
+
+pub fn peak_to_background(BinnedSpectrum, Int, Int) -> Double
+
 pub fn perturb_positive(Double, Double, PRNG) -> Double
+
+pub fn photoelectric_edge(Material) -> Double
 
 pub fn photon_dose_coefficient(Material, Double) -> Double
 
 pub fn photon_wavelength_nm(Double) -> Double
 
+pub fn physical_cross_section(Double) -> Double
+
+pub fn physical_deposition(Double, Double) -> Double
+
+pub fn physical_dose(Double) -> Double
+
+pub fn physical_mass(Double) -> Double
+
+pub fn physical_quantity(Double, String) -> PhysicalQuantity
+
+pub fn physical_transmission(Double) -> Double
+
+pub fn physicality_report(TransportResult, Mesh3D, ExposureReport) -> QualityReport
+
+pub fn physicality_summary(QualityReport) -> String
+
+pub fn physics_validation_report(Material, Array[Double], Double, Array[DecayLine]) -> QualityReport
+
+pub fn physics_validation_summary(QualityReport) -> String
+
 pub fn plan_monte_carlo(Double, Double, Int, Bool, Int) -> MonteCarloPlan
+
+pub fn planned_job(String, TransportOptions, Double, Double, Int64, Double, String) -> TransportJob
+
+pub fn point_cloud_bounds(Array[Vector3]) -> Box3D
+
+pub fn point_cloud_containment(Array[Vector3], Box3D) -> Double
+
+pub fn point_cloud_mean(Array[Vector3]) -> Vector3
+
+pub fn point_cloud_radius(Array[Vector3]) -> Double
+
+pub fn point_response_maximum(Array[RegressionPoint]) -> Double
 
 pub fn point_source_shielded_fluence(Double, Double, Material, Double, Double) -> Double
 
+pub fn polyline_at(Array[Vector3], Double) -> Vector3
+
+pub fn polyline_length(Array[Vector3]) -> Double
+
+pub fn predict_regression(RegressionModel, Double) -> Double
+
 pub fn probability_interval(UncertaintyEstimate) -> (Double, Double)
+
+pub fn production_analytics_summary(Array[DecayLine], Array[ShieldingLayer], Double) -> String
+
+pub fn production_capabilities() -> Array[String]
+
+pub fn production_capabilities_text() -> String
+
+pub fn production_options(SourceConfig, Array[ShieldingLayer], Int, Int, Int64) -> TransportOptions
+
+pub fn production_quality_metric(JobSummary, TransportResult, QualityReport) -> Double
+
+pub fn production_quality_report(Array[ShieldingLayer], TransportResult, ValidationReport, Bool) -> QualityReport
+
+pub fn profile_centroid(Array[(Double, Double)]) -> Double
+
+pub fn profile_width_above(Array[(Double, Double)], Double) -> Double
 
 pub fn projected_footprint_area(RectangularAperture, Double) -> Double
 
+pub fn propagate_weighted_uncertainty(Array[Double], Array[Double], Array[Double]) -> Double
+
 pub fn propagated_uncertainty(Array[SensitivityPoint], Array[Double]) -> Double
 
+pub fn protection_checklist(ExposureReport, Double, Double) -> Array[QualityGate]
+
+pub fn protection_limit(String, Double, Double) -> ProtectionLimit
+
+pub fn protection_status(Double, ProtectionLimit) -> String
+
+pub fn protection_summary(ExposureReport, Double, Double) -> String
+
+pub fn protection_warning_level(ProtectionLimit) -> Double
+
+pub fn pulse_schedule_gate(Array[SourcePulse]) -> QualityGate
+
+pub fn pulse_schedule_nonoverlap(Array[SourcePulse]) -> Bool
+
+pub fn pulse_train(TimeWindow, Double, Double, Double, Int64) -> Array[SourcePulse]
+
+pub fn pulse_train_activity_integral(Array[SourcePulse]) -> Double
+
+pub fn pulse_train_histories(Array[SourcePulse], TimeWindow) -> Double
+
+pub fn pulse_train_series(Array[SourcePulse], TimeWindow, Int) -> TimeDoseSeries
+
+pub fn pulse_utilization(SourcePulse, TimeWindow) -> Double
+
+pub fn quality_dashboard_summary(QualityReport) -> String
+
+pub fn quality_debt(QualityReport) -> Int
+
+pub fn quality_debt_gate(QualityReport, Int) -> QualityGate
+
+pub fn quality_gate_ledger(QualityReport) -> Array[String]
+
+pub fn quality_gate_ledger_line(QualityGate) -> String
+
+pub fn quality_markdown(QualityReport) -> String
+
 pub fn quality_metrics(TransportResult, Array[ShieldingLayer], Double) -> QualityMetrics
+
+pub fn quality_pass_fraction(QualityReport) -> Double
+
+pub fn quality_pass_fraction_delta(QualityReport, QualityReport) -> Double
+
+pub fn quality_passed_gate_count(QualityReport) -> Int
+
+pub fn quality_policy_label(QualityReport) -> String
+
+pub fn quality_report_is_safe(QualityReport) -> Bool
+
+pub fn quality_report_lines(QualityReport) -> Array[String]
+
+pub fn quality_report_status(QualityReport) -> String
+
+pub fn quality_trend_gate(QualityReport, QualityReport) -> QualityGate
+
+pub fn quality_warning_count(QualityReport) -> Int
+
+pub fn quantity(Double, String) -> PhysicalQuantity
+
+pub fn quantity_to_mev(PhysicalQuantity) -> Double
+
+pub fn radiation_length_cm(Material) -> Double
+
+pub fn rank_candidates_by_weights(Array[OptimizationCandidate], Double, Double, Double) -> Array[OptimizationCandidate]
 
 pub fn rank_materials(Array[Material], Double) -> Array[(String, Double)]
 
 pub fn rank_materials_by_areal_efficiency(Array[Material], Double) -> Array[Material]
 
+pub fn rate_margin(Double, Double) -> Double
+
+pub fn ratio_mesh_field(Mesh3D, Mesh3D) -> Mesh3D
+
+pub fn ray_between(Vector3, Vector3) -> Ray3D
+
+pub fn ray_box_crossing_table(Ray3D, Array[Box3D]) -> Array[(Int, Double, Double)]
+
+pub fn ray_box_hit(Ray3D, Box3D) -> RayHit
+
 pub fn ray_box_interval(Vector3, Vector3, Vector3, Vector3) -> RayInterval
+
+pub fn ray_cylinder_hit(Ray3D, Cylinder3D) -> RayHit
+
+pub fn ray_hits_any_sphere(Ray3D, Array[Sphere3D]) -> Bool
+
+pub fn ray_plane_hit(Ray3D, Plane3D) -> RayHit
+
+pub fn ray_sphere_hit(Ray3D, Sphere3D) -> RayHit
+
+pub fn ray_to_detector(Vector3, Vector3) -> Ray3D
+
+pub fn rayleigh_fraction(Material, Double) -> Double
 
 pub fn real_collision_ratio(TransportResult, Int) -> Double
 
+pub fn recoil_direction(Double, Double) -> Vector3
+
+pub fn recommend_partition_count(TransportJob, Double, Double, Int64, Double) -> Int
+
+pub fn recommended_batch_count(Int, Int) -> Int
+
+pub fn recorded_history_fraction(TransportResult) -> Double
+
+pub fn reduce_design_tolerance(ShieldingDesign, Double, Double) -> ShieldingDesign
+
 pub fn reduction_to_transmission(Double) -> Double
+
+pub fn reflect_direction(Vector3, Vector3) -> Vector3
+
+pub fn refract_direction(Vector3, Vector3, Double, Double) -> Vector3
+
+pub fn regression_curve(Array[Double], Array[Double], String) -> Array[RegressionPoint]
+
+pub fn regression_diagnostics_summary(Array[RegressionPoint], RegressionModel) -> String
+
+pub fn regression_quality_gate(Array[RegressionPoint], RegressionModel, Double, Double) -> QualityGate
+
+pub fn regression_residuals(Array[RegressionPoint], Array[Double]) -> Array[Double]
+
+pub fn regular_pulse_train(Double, Double, Double, Double, Int, Int64) -> Array[SourcePulse]
+
+pub fn relative_calibration_residuals(Array[RegressionPoint], RegressionModel) -> Array[Double]
+
+pub fn relative_electron_density(Material) -> Double
 
 pub fn relative_finite_difference(Double, Double, Double, Double) -> Double
 
+pub fn relative_improvement(Double, Double) -> Double
+
+pub fn relative_peak_resolution(Double, Double) -> Double
+
+pub fn release_checklist_summary(Array[String]) -> String
+
+pub fn release_record(TransportJob, TransportResult, QualityReport) -> String
+
+pub fn release_score(QualityReport, Double) -> Double
+
+pub fn release_score_margin(Double, Double) -> Double
+
+pub fn remaining_histories(CheckpointState, TransportJob) -> Int
+
 pub fn repeated_legacy_runs(MCConfig, Int) -> Array[MCResult]
 
+pub fn replicate_convergence_gate(ReplicateSummary, Double) -> QualityGate
+
+pub fn replicate_deposition_interval(ReplicateSummary) -> ConfidenceInterval
+
+pub fn replicate_depositions(ReplicateSummary) -> Array[Double]
+
+pub fn replicate_effective_sample_size(Array[ReplicateResult]) -> Double
+
+pub fn replicate_relative_spread(ReplicateSummary) -> Double
+
+pub fn replicate_report_csv(ReplicateSummary) -> String
+
+pub fn replicate_report_summary(ReplicateSummary) -> String
+
+pub fn replicate_transmission_interval(ReplicateSummary) -> ConfidenceInterval
+
+pub fn replicate_transmissions(ReplicateSummary) -> Array[Double]
+
 pub fn replication_statistics(Array[MCResult]) -> OnlineStatistics
+
+pub fn reproducibility_gate(TransportJob, CheckpointState) -> QualityGate
 
 pub fn required_material_thickness(Material, Double, Double) -> Double
 
 pub fn required_optical_depth(Double) -> Double
 
+pub fn required_release_artifacts() -> Array[String]
+
+pub fn resample_decay_lines(Array[DecayLine], Array[Double], Double) -> Array[DecayLine]
+
 pub fn resample_spectrum(EnergySpectrum, Double, Double, Int) -> EnergySpectrum
+
+pub fn resample_table(Array[(Double, Double)], Array[Double]) -> Array[(Double, Double)]
+
+pub fn resample_time_series(TimeDoseSeries, Double, Double, Int) -> Array[TimeDosePoint]
+
+pub fn rescale_allocation(Array[(Double, Int)], Int) -> Array[(Double, Int)]
+
+pub fn residual_summary(Array[RegressionPoint], RegressionModel) -> (Double, Double, Double)
 
 pub fn residual_target_fraction(ShieldingDesign, Double) -> Double
 
+pub fn resize_transport_options(TransportOptions, Int) -> TransportOptions
+
+pub fn resource_budget_gate(TransportJob, Int64, Double, Double, Int) -> QualityGate
+
+pub fn resource_manifest(TransportJob, Double, Double, Int64) -> String
+
+pub fn resource_quality_report(TransportJob, Int64, Double, Double, Int) -> QualityReport
+
+pub fn resource_report_summary(TransportJob, Double, Int) -> String
+
+pub fn resource_table(TransportJob, Double, Int) -> Array[String]
+
+pub fn response_curve_area(Array[RegressionPoint]) -> Double
+
+pub fn response_ensemble_interval(Array[Double]) -> (Double, Double, Double)
+
 pub fn response_interval(Double, Double) -> (Double, Double)
+
+pub fn response_ledger(Array[DetectorResponse]) -> Array[String]
+
+pub fn response_stability(Array[DetectorResponse]) -> Double
+
+pub fn response_stability_gate(Array[DetectorResponse], Double) -> QualityGate
+
+pub fn restart_report(TransportJob, CheckpointState) -> QualityReport
+
+pub fn result_depth_series(TransportResult, Double) -> TimeDoseSeries
+
+pub fn result_fingerprint(TransportResult) -> String
+
+pub fn result_history_diagnostics(TransportResult) -> String
+
+pub fn result_probability_bounds(TransportResult) -> Bool
+
+pub fn result_to_field(TransportResult, Vector3, Vector3, Int, Int, Int) -> Mesh3D
+
+pub fn result_usable_for_dose(TransportResult) -> Bool
+
+pub fn results_converged(Array[TransportResult], Double, Double) -> Bool
+
+pub fn resume_job(TransportJob, CheckpointState) -> TransportJob
 
 pub fn reverse_layers(Array[ShieldingLayer]) -> Array[ShieldingLayer]
 
+pub fn robust_candidate_from_designs(Array[ShieldingDesign], Array[Double], Double, DesignObjective, Array[DesignConstraint], Double) -> OptimizationCandidate?
+
+pub fn robust_design_score(ShieldingDesign, Double, Double, Double, (Double, Double, Double)) -> Double
+
+pub fn robust_transmission_target(Double, Double) -> Double
+
+pub fn roi_count_summary(BinnedSpectrum, EnergyWindow) -> CountSummary
+
+pub fn roi_net_rate(CountSummary) -> Double
+
+pub fn rotation_x(Double) -> Matrix3
+
+pub fn rotation_y(Double) -> Matrix3
+
+pub fn rotation_z(Double) -> Matrix3
+
+pub fn run_job_partitions(TransportJob) -> Array[TransportResult]
+
+pub fn run_partition(TransportJob, JobPartition) -> TransportResult
+
+pub fn run_partitioned_workflow(String, TransportOptions, Int, String) -> (TransportJob, Array[TransportResult], CheckpointState, TransportResult)
+
+pub fn run_production_workflow(TransportOptions, ValidationReport, Bool) -> (TransportResult, QualityReport)
+
+pub fn run_replicated_workflow(TransportOptions, ValidationReport, Double, Int) -> (ReplicateSummary, QualityReport)
+
+pub fn run_replicates(TransportOptions, Int, Int64) -> Array[ReplicateResult]
+
 pub fn run_simulation(MCConfig) -> MCResult
+
+pub fn run_tag(TransportJob, TransportResult) -> String
 
 pub fn run_transport(TransportOptions) -> TransportResult
 
+pub fn safe_activity(Double) -> Double
+
+pub fn safe_area(Double) -> Double
+
+pub fn safe_distance(Double) -> Double
+
+pub fn safe_duration(Double) -> Double
+
+pub fn safe_ln(Double) -> Double
+
+pub fn safe_occupancy(Double) -> Double
+
 pub fn safe_ratio(Double, Double) -> Double
+
+pub fn safe_source_rate(Double) -> Double
 
 pub fn sample_analytical_uncertainty(Array[ShieldingLayer], Double, Double, Double, Int, Int64) -> UncertaintyEstimate
 
+pub fn sample_box_lattice(Box3D, Int, Int, Int) -> Array[Vector3]
+
+pub fn sample_compton_cosine(Double, PRNG) -> Double
+
 pub fn sample_cone_direction(Vector3, Double, PRNG) -> Vector3
+
+pub fn sample_cylinder_surface(Cylinder3D, Int, Int) -> Array[Vector3]
+
+pub fn sample_decay_energy(DecayScheme, PRNG) -> Double
 
 pub fn sample_disk(Double, PRNG) -> Vector3
 
@@ -320,19 +1912,75 @@ pub fn sample_free_path(Double, Double) -> Double
 
 pub fn sample_interaction(Material, Double, PRNG) -> InteractionType
 
+pub fn sample_interaction_channel(Material, Double, PRNG) -> InteractionType
+
+pub fn sample_interaction_histogram(Material, Double, Int, Int64) -> Array[(InteractionType, Int)]
+
 pub fn sample_isotropic_direction(PRNG) -> Vector3
+
+pub fn sample_mesh_segment(Mesh3D, Vector3, Vector3, Int) -> Array[(Double, Double)]
 
 pub fn sample_normal(PRNG, Double, Double) -> Double
 
+pub fn sample_polyline(Array[Vector3], Int) -> Array[Vector3]
+
 pub fn sample_rectangle(Double, Double, PRNG) -> Vector3
+
+pub fn sample_response_ensemble(Material, Double, Double, Double, Double, Int, Int64) -> Array[Double]
+
+pub fn sample_sphere_shell(Sphere3D, Int, Int) -> Array[Vector3]
+
+pub fn scalar_margin_gate(String, Double, AuditSeverity) -> QualityGate
+
+pub fn scale_decay_scheme(DecayScheme, Double) -> Array[DecayLine]
+
+pub fn scale_dose_report_in_time(DoseReport, Double) -> DoseReport
 
 pub fn scale_layers(Array[ShieldingLayer], Double) -> Array[ShieldingLayer]
 
+pub fn scale_mesh_field(Mesh3D, Double) -> Unit
+
+pub fn scale_time_series(TimeDoseSeries, Double) -> TimeDoseSeries
+
+pub fn scale_transport_result(TransportResult, Double) -> TransportResult
+
 pub fn scan_energy_response(Array[ShieldingLayer], EnergyScanConfig) -> EnergyCurve
+
+pub fn scatter_buildup_correction(Double, Double, Double) -> Double
+
+pub fn scenario_dose_report(DoseScenario, TransportResult, Double) -> DoseReport
 
 pub fn scenario_responses(Array[Material], Double, Double) -> Array[Double]
 
+pub fn schedule_utilization(Array[SourcePulse], TimeWindow) -> Double
+
+pub fn scheduled_pulse(Double, Double, Int, Double, Double, Int64) -> SourcePulse
+
+pub fn scheduled_source_rate(DecayScheme, Array[SourcePulse]) -> Double
+
+pub fn scheduler_handoff(TransportJob, CheckpointState, QualityReport) -> String
+
+pub fn scheme_dose_rate(DecayScheme, Double, Material, Array[ShieldingLayer], Double) -> Double
+
+pub fn scheme_dose_reduction(DecayScheme, Double, Material, Array[ShieldingLayer], Double) -> Double
+
+pub fn scheme_dose_series(DecayScheme, Double, Material, Array[ShieldingLayer], Double, TimeWindow, Int) -> TimeDoseSeries
+
+pub fn scheme_exposure_report(DecayScheme, Double, Material, DoseScenario, ProtectionLimit) -> ExposureReport
+
+pub fn scheme_quality_report(DecayScheme, Array[SourcePulse], ExposureReport) -> QualityReport
+
+pub fn scheme_rate_pair(DecayScheme, Double, Material, Array[ShieldingLayer], Double) -> (Double, Double)
+
+pub fn score_candidate_with_source(OptimizationCandidate, Double, Double, Double) -> Double
+
+pub fn score_efficiency(TransportResult) -> Double
+
 pub fn score_energy(Double, Double) -> Bool
+
+pub fn score_history_events(Mesh3D, Array[TransportHistory], Double) -> Unit
+
+pub fn score_history_meshes(Vector3, Vector3, Int, Int, Int, Array[TransportHistory]) -> Array[Mesh3D]
 
 pub fn search_lightest_two_material_grid(Material, Material, Double, Double, Double, Double, Double, Double) -> ShieldingDesign?
 
@@ -342,59 +1990,285 @@ pub fn search_single_material(Material, Double, Double, Double, Double) -> Desig
 
 pub fn search_two_layer_grid(Material, Material, Double, Double, Double, Double, Double) -> DesignSearchResult
 
+pub fn secant_root((Double) -> Double, Double, Double, Double, Int) -> Double
+
+pub fn secondary_physics_summary(Material, Double) -> String
+
+pub fn segment_box_fraction(Vector3, Vector3, Box3D) -> Double
+
+pub fn segment_box_length(Vector3, Vector3, Box3D) -> Double
+
+pub fn segment_box_union_length(Vector3, Vector3, Array[Box3D]) -> Double
+
+pub fn segment_sphere_fraction(Vector3, Vector3, Sphere3D) -> Double
+
+pub fn segment_sphere_length(Vector3, Vector3, Sphere3D) -> Double
+
+pub fn segment_sphere_union_length(Vector3, Vector3, Array[Sphere3D]) -> Double
+
+pub fn select_best_candidate(Array[OptimizationCandidate]) -> OptimizationCandidate?
+
+pub fn select_dose_safe_candidate(Array[OptimizationCandidate], Double, Double) -> OptimizationCandidate?
+
+pub fn select_energy_robust_design(Array[OptimizationCandidate]) -> OptimizationCandidate?
+
+pub fn select_knee_candidate(Array[OptimizationCandidate]) -> OptimizationCandidate?
+
+pub fn select_lower_sem(TransportResult, TransportResult) -> TransportResult
+
+pub fn select_margin_safe_candidate(Array[OptimizationCandidate], Double, Double) -> OptimizationCandidate?
+
+pub fn sem_improvement(TransportResult, TransportResult) -> Double
+
+pub fn sem_improvement_gate(TransportResult, TransportResult, Double) -> QualityGate
+
+pub fn sensitivity_curve(Material, Double, Array[Double]) -> Array[RegressionPoint]
+
+pub fn sensitivity_gate(Array[RegressionPoint], Double) -> QualityGate
+
+pub fn sequence_converged(Array[Double], Double, Int) -> Bool
+
+pub fn shielded_source_energy(Array[DecayLine], Array[ShieldingLayer], Double) -> Double
+
 pub fn shielded_source_rate(Double, Double, Array[ShieldingLayer], Double) -> Double
+
+pub fn shielding_safety_factor(Double, Double) -> Double
+
+pub fn shift_time_series(TimeDoseSeries, Double) -> TimeDoseSeries
+
+pub fn signum_double(Double) -> Double
+
+pub fn simulate_detector_spectrum(DetectorModel, Material, EnergySpectrum, Double, Double, Double, Double, Int) -> BinnedSpectrum
 
 pub fn single_layer_buildup_transmission(Material, Double, Double) -> Double
 
 pub fn small_legacy_config(Int, Int64) -> MCConfig
 
+pub fn smooth_time_series(TimeDoseSeries, Int, Int) -> TimeDoseSeries
+
 pub fn solve_thickness_for_transmission(Material, Double, Double, Double, Int) -> Double
+
+pub fn sort_candidates_by_score(Array[OptimizationCandidate]) -> Array[OptimizationCandidate]
+
+pub fn sort_decay_lines_by_energy(Array[DecayLine]) -> Array[DecayLine]
+
+pub fn sort_materials_by_atomic_number(Array[Material]) -> Array[Material]
+
+pub fn sort_materials_by_density(Array[Material]) -> Array[Material]
+
+pub fn sort_time_points(Array[TimeDosePoint]) -> Array[TimeDosePoint]
+
+pub fn source_activity_fraction(Double, Double) -> Double
+
+pub fn source_activity_gate(Array[SourcePulse], Double) -> QualityGate
+
+pub fn source_branching_margin(DecayScheme, Double) -> Double
+
+pub fn source_detector_count_rate(DecayScheme, Double, DetectorModel, Material, Double) -> Double
+
+pub fn source_detector_response(DecayScheme, DetectorModel, Material, Double) -> Array[DetectorResponse]
+
+pub fn source_dose_workflow_summary(DecayScheme, ExposureReport) -> String
+
+pub fn source_duty_cycle(Double, Double) -> Double
+
+pub fn source_energy_gate(DecayScheme) -> QualityGate
+
+pub fn source_energy_range(DecayScheme) -> (Double, Double)
+
+pub fn source_energy_rate(DecayScheme, Double) -> Double
+
+pub fn source_exposure_curve(Array[DecayLine], Array[ShieldingLayer]) -> Array[RegressionPoint]
+
+pub fn source_geometric_weight(Double, Double, Double) -> Double
+
+pub fn source_heat_load(DecayScheme, Double, Array[ShieldingLayer], Double, Double) -> Double
+
+pub fn source_integrity_gate(DecayScheme) -> QualityGate
+
+pub fn source_intensity_margin(DecayScheme, Double) -> Double
+
+pub fn source_line_checksum(DecayScheme) -> Double
+
+pub fn source_line_count(DecayScheme) -> Int
+
+pub fn source_line_count_gate(DecayScheme, Int) -> QualityGate
+
+pub fn source_line_intensity(DecayScheme) -> Double
+
+pub fn source_line_transform_summary(Array[DecayLine]) -> String
 
 pub fn source_maximum_energy(SourceConfig) -> Double
 
 pub fn source_mean_energy(SourceConfig) -> Double
 
+pub fn source_mean_intensity(DecayScheme) -> Double
+
+pub fn source_metrics_extended_summary(DecayScheme, Array[SourcePulse]) -> String
+
+pub fn source_metrics_report(DecayScheme, Array[SourcePulse], Int, Double) -> QualityReport
+
 pub fn source_path_in_stack(Array[ShieldingLayer], Vector3) -> Double
 
+pub fn source_policy_label(Double) -> String
+
+pub fn source_quality_report(DecayScheme, Array[SourcePulse]) -> QualityReport
+
+pub fn source_quality_summary(DecayScheme, Array[SourcePulse]) -> String
+
+pub fn source_rate_at_dose_limit(Double, Double) -> Double
+
+pub fn source_rate_at_heat_limit(Double, Double) -> Double
+
+pub fn source_rate_for_target_dose(Double, Double) -> Double
+
+pub fn source_schedule_status(Array[SourcePulse]) -> String
+
+pub fn source_schedule_summary(Array[SourcePulse], DecayScheme) -> String
+
 pub fn spectrum_calculation_summary(EnergySpectrum) -> String
+
+pub fn spectrum_coefficient_of_variation(BinnedSpectrum) -> Double
+
+pub fn spectrum_deposited_energy(EnergySpectrum, Array[ShieldingLayer]) -> Double
+
+pub fn spectrum_detection_limit(Double, Double) -> Double
+
+pub fn spectrum_detector_efficiency(EnergySpectrum, DetectorModel, Material, Double) -> Double
+
+pub fn spectrum_detector_table(EnergySpectrum, DetectorModel, Material, Double) -> Array[DetectorResponse]
 
 pub fn spectrum_dose_coefficient(EnergySpectrum, Material) -> Double
 
 pub fn spectrum_energy_above(EnergySpectrum, Double) -> Double
 
+pub fn spectrum_energy_cv(EnergySpectrum) -> Double
+
 pub fn spectrum_energy_fluence(EnergySpectrum, Double) -> Double
+
+pub fn spectrum_energy_rate(EnergySpectrum, Double) -> Double
+
+pub fn spectrum_energy_variance(EnergySpectrum) -> Double
+
+pub fn spectrum_material_buildup_response(Material, EnergySpectrum, Double) -> Double
+
+pub fn spectrum_material_response(Material, EnergySpectrum, Double) -> Double
+
+pub fn spectrum_photon_rate(EnergySpectrum, Double) -> Double
 
 pub fn spectrum_probability_above(EnergySpectrum, Double) -> Double
 
 pub fn spectrum_probability_sum(EnergySpectrum) -> Double
 
+pub fn spectrum_processing_summary(EnergySpectrum) -> String
+
+pub fn spectrum_quality_gate(BinnedSpectrum) -> Bool
+
 pub fn spectrum_quantile(EnergySpectrum, Double) -> Double
 
 pub fn spectrum_summary(EnergySpectrum) -> String
+
+pub fn spectrum_survival_fraction(EnergySpectrum, Material, Double) -> Double
+
+pub fn spectrum_threshold(EnergySpectrum, Double) -> EnergySpectrum
+
+pub fn spectrum_to_lines(EnergySpectrum, String) -> Array[DecayLine]
 
 pub fn spectrum_weighted_buildup(Array[ShieldingLayer], EnergySpectrum) -> Double
 
 pub fn spectrum_weighted_transmission(Array[ShieldingLayer], EnergySpectrum) -> Double
 
+pub fn sphere_surface_area(Sphere3D) -> Double
+
+pub fn sphere_volume(Sphere3D) -> Double
+
+pub fn spherical_detector_position(Vector3, Double, Double, Double) -> Vector3
+
+pub fn split_time_window(TimeWindow, Int) -> Array[TimeWindow]
+
+pub fn spread_line_into_spectrum(BinnedSpectrum, Double, Double, Double) -> Unit
+
+pub fn stack_density_range(Array[ShieldingLayer]) -> (Double, Double)
+
+pub fn stack_maintenance_gate(Array[ShieldingLayer]) -> QualityGate
+
+pub fn stack_maintenance_score(Array[ShieldingLayer]) -> Double
+
+pub fn stack_optical_depth(Array[ShieldingLayer], Double) -> Double
+
+pub fn stack_release_safe(Array[ShieldingLayer]) -> Bool
+
+pub fn stack_thickness_range(Array[ShieldingLayer]) -> (Double, Double)
+
+pub fn standard_detector_spectrum(Double, Double, Int, Double) -> BinnedSpectrum
+
+pub fn standard_dose_scenario(String, SourceConfig, Array[ShieldingLayer], Double, Double, Double, Double) -> DoseScenario
+
 pub fn standard_materials() -> Array[Material]
 
+pub fn standard_mesh(Vector3, Vector3, Int, Int, Int) -> Mesh3D
+
+pub fn standard_release_manifest(TransportJob, TransportResult, QualityReport, CalibrationResult) -> String
+
+pub fn standard_release_quality(Material, Array[ShieldingLayer], TransportOptions, TransportResult, Double) -> QualityReport
+
+pub fn standard_release_validation(Material, Array[Double], Double, TransportResult, Double) -> ValidationReport
+
+pub fn standard_transport_job(String, SourceConfig, Array[ShieldingLayer], Int, Int, Int64, String) -> TransportJob
+
 pub fn statistics_of(Array[Double]) -> OnlineStatistics
+
+pub fn steady_state_temperature_rise(Double, Double) -> Double
+
+pub fn stopping_power_table(Material, Array[Double]) -> Array[(Double, Double)]
+
+pub fn stratified_jobs(String, TransportOptions, Array[Double], Array[Double], String) -> Array[TransportJob]
 
 pub fn stratified_sample(Int, Int, PRNG) -> Double
 
 pub fn strongest_material(Double) -> Material
 
+pub fn subtract_constant_background(BinnedSpectrum, Double) -> BinnedSpectrum
+
+pub fn subtract_linear_background(BinnedSpectrum, Int) -> BinnedSpectrum
+
+pub fn subtract_mesh_field(Mesh3D, Mesh3D) -> Mesh3D
+
 pub fn summarize_history(TransportHistory) -> EventSummary
 
 pub fn summarize_recorded_events(TransportResult) -> EventSummary
 
+pub fn summarize_replicates(Array[ReplicateResult], Double) -> ReplicateSummary
+
 pub fn survival_bias_weight(Double, Material, Double, Double) -> Double
+
+pub fn temperature_adjusted_mix(Array[Material], Array[Double], Double, Double, Double, String) -> Material
+
+pub fn temperature_corrected_density(Material, Double, Double, Double) -> Double
+
+pub fn temperature_corrected_material(Material, Double, Double, Double) -> Material
 
 pub fn tenth_value_layer(Double) -> Double
 
+pub fn terminal_count_checksum(TransportResult) -> Int
+
+pub fn thermal_margin(Double, Double) -> Double
+
+pub fn thermal_report_from_dose(DoseReport, Double) -> TimeDoseSeries
+
+pub fn thermal_response_series(TimeDoseSeries, Double, Int) -> TimeDoseSeries
+
 pub fn thickness_at_target(Material, Double, Double) -> Double
 
+pub fn thickness_for_annual_limit(Material, Double, Double, Double, Double) -> Double
+
+pub fn thickness_for_dose_limit(Material, Double, Double, Double) -> Double
+
+pub fn thickness_from_measured_transmission(Material, Double, Double) -> Double
+
 pub fn thickness_grid(Double, Double) -> Array[Double]
+
+pub fn thickness_margin(ShieldingDesign, Double) -> Double
 
 pub fn thickness_parameter_sweep(Array[ShieldingLayer], Double, Double, Double, Int) -> Array[ParameterSweepPoint]
 
@@ -404,33 +2278,147 @@ pub fn thickness_sensitivity(Array[ShieldingLayer], Double, Int, Double) -> Sens
 
 pub fn thickness_sensitivity_report(Array[ShieldingLayer], Double, Double) -> SensitivityReport
 
+pub fn thickness_uncertainty_interval(Double, Double, Double) -> (Double, Double)
+
+pub fn threshold_decay_lines(DecayScheme, Double) -> DecayScheme
+
+pub fn threshold_for_score_fraction(Mesh3D, Double) -> Double
+
+pub fn threshold_source_lines(Array[DecayLine], Double) -> Array[DecayLine]
+
 pub fn threshold_spectrum(EnergySpectrum, Double) -> EnergySpectrum
+
+pub fn time_dose_series_csv(TimeDoseSeries) -> String
+
+pub fn time_from_seconds(Double, TimeUnit) -> Double
+
+pub fn time_point(Double, Double, Double) -> TimeDosePoint
+
+pub fn time_series_derivative(Array[TimeDosePoint]) -> Array[TimeDosePoint]
+
+pub fn time_series_peak(Array[TimeDosePoint]) -> TimeDosePoint
+
+pub fn time_series_summary(TimeDoseSeries) -> String
+
+pub fn time_series_threshold_crossing(Array[TimeDosePoint], Double) -> Double?
+
+pub fn time_to_seconds(Double, TimeUnit) -> Double
+
+pub fn tolerant_candidate(OptimizationCandidate, Double, Double) -> OptimizationCandidate
+
+pub fn total_pulse_histories(Array[SourcePulse]) -> Double
+
+pub fn total_transport_events(Array[TransportHistory]) -> Int
 
 pub fn total_virtual_collisions(TransportResult) -> Int
 
+pub fn transform_direction(AffineTransform, Vector3) -> Vector3
+
+pub fn transform_point(AffineTransform, Vector3) -> Vector3
+
+pub fn transform_points(Array[Vector3], AffineTransform) -> Array[Vector3]
+
+pub fn transmission_energy_uncertainty(Material, Double, Double, Double) -> Double
+
+pub fn transmission_envelope(Array[ShieldingLayer], Array[Double]) -> Array[RegressionPoint]
+
+pub fn transmission_for_annual_limit(Double, Double, Double) -> Double
+
+pub fn transmission_for_dose_limit(Double, Double) -> Double
+
 pub fn transmission_from_hvls(Double) -> Double
+
+pub fn transmission_improvement(TransportResult, TransportResult) -> Double
+
+pub fn transmission_improvement_gate(TransportResult, TransportResult, Double) -> QualityGate
+
+pub fn transmission_quality_metric(TransportResult) -> Double
+
+pub fn transmission_scan_gate(Material, Array[Double], Double) -> QualityGate
+
+pub fn transmission_thickness_uncertainty(Material, Double, Double, Double) -> Double
 
 pub fn transmission_to_db(Double) -> Double
 
+pub fn transmission_uncertainty_budget(Material, Double, Double, Double, Double) -> Double
+
+pub fn transmit_decay_lines(Array[DecayLine], Material, Double) -> Array[DecayLine]
+
 pub fn transmitted_energy_fluence(Array[ShieldingLayer], EnergySpectrum, Double) -> Double
+
+pub fn transmitted_energy_fraction(TransportResult, Double) -> Double
 
 pub fn transmitted_energy_variance(EnergySpectrum, Array[ShieldingLayer]) -> Double
 
 pub fn transmitted_mean_energy(EnergySpectrum, Array[ShieldingLayer]) -> Double
 
+pub fn transport_advanced_summary(TransportResult) -> String
+
 pub fn transport_configuration_text(TransportOptions) -> String
 
+pub fn transport_control_summary(TransportOptions, TransportResult) -> String
+
 pub fn transport_cost_proxy(Array[ShieldingLayer], Double, Int) -> Int
+
+pub fn transport_cutoff_fraction_extended(TransportResult) -> Double
+
+pub fn transport_job_summary(TransportJob) -> String
+
+pub fn transport_metrics_extended_summary(TransportResult) -> String
+
+pub fn transport_metrics_report(TransportResult, Double, Double, Double) -> QualityReport
+
+pub fn transport_options_consistent(TransportOptions) -> Bool
+
+pub fn transport_options_gate(TransportOptions) -> QualityGate
+
+pub fn transport_physical_gate(TransportResult) -> QualityGate
+
+pub fn transport_quality_score(TransportResult) -> Double
+
+pub fn transport_reference_cases(TransportResult, Double) -> Array[ValidationCase]
+
+pub fn transport_result_distance(TransportResult, TransportResult) -> Double
+
+pub fn transport_result_status(TransportResult) -> String
+
+pub fn transport_scalar_score(TransportResult, Array[Double]) -> Double
+
+pub fn transport_score_vector(TransportResult) -> Array[Double]
 
 pub fn transport_spectrum_analytically(EnergySpectrum, Array[ShieldingLayer]) -> EnergySpectrum
 
 pub fn transport_summary_text(TransportResult) -> String
 
+pub fn transport_uncertainty_gate(TransportResult, Double) -> QualityGate
+
+pub fn trend_prediction_range(RegressionModel, Double, Double, Int) -> (Double, Double)
+
+pub fn trend_slope(RegressionModel) -> Double
+
 pub fn trim_spectrum_below(EnergySpectrum, Double) -> EnergySpectrum
+
+pub fn uncertainty_budget_summary(Double, Double, Double, Double) -> String
+
+pub fn uncertainty_contributions(Array[Double]) -> Array[Double]
+
+pub fn uncertainty_design_margin(Double, Double, Double) -> Double
 
 pub fn uncertainty_from_samples(Array[Double]) -> UncertaintyEstimate
 
 pub fn uncertainty_relative_width(UncertaintyEstimate) -> Double
+
+pub fn uncertainty_safe_design(ShieldingDesign, Double, Double) -> Bool
+
+pub fn uniform_grid(Double, Double, Int) -> Array[Double]
+
+pub fn upper_transmission_bound(Double, Double) -> Double
+
+pub fn validate_cases(Array[ValidationCase]) -> ValidationReport
+
+pub fn validate_detector_case(String, DetectorModel, Material, Double, Double, Double, Double) -> ValidationCase
+
+pub fn validate_dose_upper_bound(String, Double, Double, Double) -> ValidationCase
 
 pub fn validate_energy(Double) -> Unit raise RadiationInputError
 
@@ -442,11 +2430,71 @@ pub fn validate_mc_config(MCConfig) -> Unit raise RadiationInputError
 
 pub fn validate_spectrum(EnergySpectrum) -> Unit raise RadiationInputError
 
+pub fn validate_transmission_case(String, Material, Double, Double, Double, Double) -> ValidationCase
+
 pub fn validate_transport_options(TransportOptions) -> Unit raise RadiationInputError
+
+pub fn validation_case(String, Double, Double, Double, Double) -> ValidationCase
+
+pub fn validation_case_passes(ValidationCase) -> Bool
+
+pub fn validation_confidence(ValidationReport) -> Double
+
+pub fn validation_error_margin(ValidationReport, Double) -> Double
+
+pub fn validation_errors(ValidationCase) -> (Double, Double)
+
+pub fn validation_ledger(ValidationReport) -> Array[String]
+
+pub fn validation_ledger_line(ValidationCase) -> String
+
+pub fn validation_markdown(ValidationReport) -> String
+
+pub fn validation_quality_gate(ValidationReport) -> QualityGate
+
+pub fn values_csv(String, Array[Double]) -> String
 
 pub fn van_der_corput(Int) -> Double
 
 pub fn water_phantom(Double) -> Array[ShieldingLayer]
+
+pub fn weighted_design_score(Double, Double, Double, (Double, Double, Double)) -> Double
+
+pub fn weighted_detector_centroid(Vector3, Array[Vector3]) -> Vector3
+
+pub fn weighted_leakage_objective(Array[ShieldingLayer], Array[Double], Array[Double]) -> Double
+
+pub fn weighted_material_mixture(Array[Material], Array[Double], String) -> Material
+
+pub fn weighted_point(Double, Double, Double, String) -> RegressionPoint
+
+pub fn weighted_response_efficiency(Array[DecayLine], Array[DetectorResponse]) -> Double
+
+pub fn weighted_sum_uncertainty(Array[Double], Array[Double], Array[Double]) -> Double
+
+pub fn with_energy_cutoff(TransportOptions, Double) -> TransportOptions
+
+pub fn with_history_recording(TransportOptions, Int) -> TransportOptions
+
+pub fn with_replicate_seed(TransportOptions, Int) -> TransportOptions
+
+pub fn with_step_budget(TransportOptions, Int) -> TransportOptions
+
+pub fn workflow_comparison_report(TransportResult, TransportResult, Double) -> QualityReport
+
+pub fn workflow_comparison_summary(TransportResult, TransportResult) -> String
+
+pub fn workflow_exposure_report(DoseScenario, TransportResult, ProtectionLimit) -> ExposureReport
+
+pub fn workflow_manifest(TransportJob, TransportResult, QualityReport, CalibrationResult) -> String
+
+pub fn workflow_release_ready(QualityReport, TransportResult) -> Bool
+
+pub fn workflow_status(TransportJob, TransportResult, QualityReport) -> String
+
+pub fn worst_case_energy(Array[ShieldingLayer], Array[Double]) -> Double
+
+pub fn worst_case_transmission(Array[ShieldingLayer], Array[Double]) -> Double
 
 pub fn zero_variance_weight(Array[ShieldingLayer], Double) -> Double
 
@@ -466,6 +2514,17 @@ pub(all) suberror RadiationInputError {
 } derive(Eq, @debug.Debug)
 
 // Types and methods
+pub(all) struct ActivitySample {
+  time_seconds : Double
+  activity_bq : Double
+  emitted_rate : Double
+} derive(@debug.Debug)
+
+pub(all) struct AffineTransform {
+  linear : Matrix3
+  translation : Vector3
+} derive(@debug.Debug)
+
 pub(all) struct AuditFinding {
   severity : AuditSeverity
   code : String
@@ -509,11 +2568,52 @@ pub(all) struct BenchmarkReport {
   measurements : Array[BenchmarkMeasurement]
 } derive(@debug.Debug)
 
+pub(all) struct BinnedSpectrum {
+  bins : Array[SpectrumBin]
+  mut live_time_seconds : Double
+  mut real_time_seconds : Double
+} derive(@debug.Debug)
+pub fn BinnedSpectrum::add(Self, Double, Double) -> Unit
+pub fn BinnedSpectrum::add_spectrum(Self, EnergySpectrum, Double) -> Unit
+pub fn BinnedSpectrum::index_at(Self, Double) -> Int?
+pub fn BinnedSpectrum::mean_energy(Self) -> Double
+pub fn BinnedSpectrum::new(Double, Double, Int) -> Self
+pub fn BinnedSpectrum::profile(Self) -> Array[(Double, Double)]
+pub fn BinnedSpectrum::rate(Self) -> Double
+pub fn BinnedSpectrum::total_counts(Self) -> Double
+
 pub(all) struct BoundaryDistance {
   distance : Double
   boundary_z : Double
   leaving_index : Int
   direction : Int
+} derive(@debug.Debug)
+
+pub(all) struct Box3D {
+  minimum : Vector3
+  maximum : Vector3
+} derive(@debug.Debug)
+pub fn Box3D::contains(Self, Vector3) -> Bool
+pub fn Box3D::new(Vector3, Vector3) -> Self
+
+pub(all) struct CalibrationResult {
+  material_name : String
+  scale_factor : Double
+  model : RegressionModel
+  residuals : Array[Double]
+  maximum_relative_error : Double
+  accepted : Bool
+} derive(@debug.Debug)
+
+pub(all) struct CheckpointState {
+  job_name : String
+  completed_partitions : Int
+  completed_histories : Int
+  accumulated_transmission : Int
+  accumulated_absorption : Int
+  accumulated_backscatter : Int
+  last_seed : Int64
+  status : String
 } derive(@debug.Debug)
 
 pub(all) struct ComparisonReport {
@@ -532,6 +2632,15 @@ pub(all) struct ConfidenceInterval {
   lower_95 : Double
   upper_95 : Double
   samples : Int
+} derive(@debug.Debug)
+
+pub(all) struct CountSummary {
+  gross_counts : Double
+  background_counts : Double
+  net_counts : Double
+  live_time_seconds : Double
+  count_rate_per_second : Double
+  standard_deviation : Double
 } derive(@debug.Debug)
 
 pub(all) struct CrossSectionBreakdown {
@@ -554,6 +2663,15 @@ pub(all) struct CrossSectionSnapshot {
   dominant : InteractionType
 } derive(@debug.Debug)
 
+pub(all) struct Cylinder3D {
+  center : Vector3
+  axis : Vector3
+  radius : Double
+  half_length : Double
+} derive(@debug.Debug)
+pub fn Cylinder3D::contains(Self, Vector3) -> Bool
+pub fn Cylinder3D::new(Vector3, Vector3, Double, Double) -> Self
+
 pub(all) struct CylinderGeometry {
   radius : Double
   length : Double
@@ -563,6 +2681,24 @@ pub(all) struct CylinderGeometry {
 pub fn CylinderGeometry::new(Double, Double, Vector3, Vector3) -> Self
 pub fn CylinderGeometry::ray_interval(Self, Vector3, Vector3) -> RayInterval
 pub fn CylinderGeometry::volume(Self) -> Double
+
+pub(all) enum DeadTimeModel {
+  NonParalyzable
+  Paralyzable
+} derive(Eq, @debug.Debug)
+
+pub(all) struct DecayLine {
+  energy_mev : Double
+  intensity : Double
+  label : String
+} derive(@debug.Debug)
+
+pub(all) struct DecayScheme {
+  nuclide : String
+  half_life_seconds : Double
+  lines : Array[DecayLine]
+  branching_factor : Double
+} derive(@debug.Debug)
 
 pub(all) struct DepthDosePoint {
   depth_cm : Double
@@ -578,11 +2714,58 @@ pub(all) struct DepthDoseProfile {
 } derive(@debug.Debug)
 pub fn DepthDoseProfile::peak(Self) -> DepthDosePoint?
 
+pub(all) enum DesignConstraint {
+  MaximumThickness(Double)
+  MaximumMass(Double)
+  MaximumArealDensity(Double)
+  TargetTransmission(Double)
+  MinimumTransmission(Double)
+} derive(Eq, @debug.Debug)
+
+pub(all) enum DesignObjective {
+  MinimizeThickness
+  MinimizeMass
+  MinimizeCost
+  MinimizeDose
+  Balanced
+} derive(Eq, @debug.Debug)
+
 pub(all) struct DesignSearchResult {
   target_transmission : Double
   candidates_evaluated : Int
   best_design : ShieldingDesign?
   feasible : Bool
+} derive(@debug.Debug)
+
+pub(all) enum DetectorKind {
+  Scintillator
+  Semiconductor
+  IonChamber
+  ProportionalCounter
+  Generic
+} derive(Eq, @debug.Debug)
+
+pub(all) struct DetectorModel {
+  name : String
+  kind : DetectorKind
+  density : Double
+  thickness_cm : Double
+  active_area_cm2 : Double
+  resolution_fwhm_mev : Double
+  efficiency_scale : Double
+  dead_time_seconds : Double
+} derive(@debug.Debug)
+pub fn DetectorModel::germanium(String, Double, Double) -> Self
+pub fn DetectorModel::ion_chamber(String, Double, Double) -> Self
+pub fn DetectorModel::scintillator(String, Double, Double) -> Self
+pub fn DetectorModel::valid(Self) -> Bool
+
+pub(all) struct DetectorResponse {
+  energy_mev : Double
+  intrinsic_efficiency : Double
+  geometric_efficiency : Double
+  full_energy_efficiency : Double
+  resolution_sigma_mev : Double
 } derive(@debug.Debug)
 
 pub(all) struct DoseReport {
@@ -591,6 +2774,21 @@ pub(all) struct DoseReport {
   layers : Array[LayerDose]
   total_dose_gy_per_hour : Double
 } derive(@debug.Debug)
+
+pub(all) struct DoseScenario {
+  name : String
+  source : SourceConfig
+  layers : Array[ShieldingLayer]
+  distance_cm : Double
+  occupancy : Double
+  duration_seconds : Double
+  source_rate_per_second : Double
+} derive(@debug.Debug)
+pub fn DoseScenario::mean_energy(Self) -> Double
+pub fn DoseScenario::new(String, SourceConfig, Array[ShieldingLayer], Double, Double, Double, Double) -> Self
+pub fn DoseScenario::shielded_fluence_rate(Self) -> Double
+pub fn DoseScenario::transmission(Self) -> Double
+pub fn DoseScenario::unshielded_fluence_rate(Self) -> Double
 
 pub(all) struct EnergyBalance {
   incident_mev : Double
@@ -657,6 +2855,22 @@ pub fn EnergySpectrum::normalize(Self) -> Self
 pub fn EnergySpectrum::sample(Self, PRNG) -> Double
 pub fn EnergySpectrum::variance(Self) -> Double
 
+pub(all) enum EnergyUnit {
+  ElectronVolt
+  KiloElectronVolt
+  MegaElectronVolt
+  Joule
+} derive(Eq, @debug.Debug)
+
+pub(all) struct EnergyWindow {
+  lower_mev : Double
+  upper_mev : Double
+  label : String
+} derive(@debug.Debug)
+pub fn EnergyWindow::contains(Self, Double) -> Bool
+pub fn EnergyWindow::new(Double, Double, String) -> Self
+pub fn EnergyWindow::width(Self) -> Double
+
 pub(all) struct EventSummary {
   mut source : Int
   mut photoelectric : Int
@@ -664,6 +2878,16 @@ pub(all) struct EventSummary {
   mut pair_production : Int
   mut transmit : Int
   mut escape : Int
+} derive(@debug.Debug)
+
+pub(all) struct ExposureReport {
+  scenario_name : String
+  unshielded_dose_gy : Double
+  shielded_dose_gy : Double
+  reduction_fraction : Double
+  annualized_dose_gy : Double
+  limit : ProtectionLimit
+  within_limit : Bool
 } derive(@debug.Debug)
 
 pub(all) struct Histogram {
@@ -708,6 +2932,25 @@ pub(all) enum InteractionType {
   Transmit
 } derive(Eq, @debug.Debug)
 
+pub(all) struct JobPartition {
+  index : Int
+  total_partitions : Int
+  histories : Int
+  seed : Int64
+  first_history_id : Int
+} derive(@debug.Debug)
+
+pub(all) struct JobSummary {
+  name : String
+  requested_histories : Int
+  completed_histories : Int
+  elapsed_seconds : Double
+  histories_per_second : Double
+  transmission : Double
+  standard_error : Double
+  completed : Bool
+} derive(@debug.Debug)
+
 pub(all) struct LayerBoundary {
   index : Int
   start_z : Double
@@ -746,6 +2989,12 @@ pub fn LayerStack::next_boundary(Self, Vector3, Vector3) -> BoundaryDistance?
 pub fn LayerStack::optical_depth(Self, Double) -> Double
 pub fn LayerStack::thickness(Self) -> Double
 pub fn LayerStack::thickness_weighted_density(Self) -> Double
+
+pub(all) enum LengthUnit {
+  Millimeter
+  Centimeter
+  Meter
+} derive(Eq, @debug.Debug)
 
 pub(all) struct MCConfig {
   source_energy : Double
@@ -808,6 +3057,25 @@ pub(all) struct MaterialMetric {
   required_thickness : Double
 } derive(@debug.Debug)
 
+pub(all) struct Matrix2 {
+  a11 : Double
+  a12 : Double
+  a21 : Double
+  a22 : Double
+} derive(@debug.Debug)
+
+pub(all) struct Matrix3 {
+  a11 : Double
+  a12 : Double
+  a13 : Double
+  a21 : Double
+  a22 : Double
+  a23 : Double
+  a31 : Double
+  a32 : Double
+  a33 : Double
+} derive(@debug.Debug)
+
 pub(all) struct Mesh1D {
   start : Double
   end : Double
@@ -842,6 +3110,30 @@ pub fn Mesh2D::new(Double, Double, Double, Double, Int, Int) -> Self
 pub fn Mesh2D::score_at(Self, Int) -> Double
 pub fn Mesh2D::total_score(Self) -> Double
 
+pub(all) struct Mesh3D {
+  minimum : Vector3
+  maximum : Vector3
+  cells_x : Int
+  cells_y : Int
+  cells_z : Int
+  mut scores : Array[Double]
+} derive(@debug.Debug)
+pub fn Mesh3D::cell_count(Self) -> Int
+pub fn Mesh3D::cell_size(Self) -> Vector3
+pub fn Mesh3D::center_at(Self, VoxelIndex) -> Vector3
+pub fn Mesh3D::clear(Self) -> Unit
+pub fn Mesh3D::deposit(Self, Vector3, Double) -> Unit
+pub fn Mesh3D::deposit_segment(Self, Vector3, Vector3, Double, Int) -> Unit
+pub fn Mesh3D::flat_index(Self, VoxelIndex) -> Int?
+pub fn Mesh3D::index_at(Self, Vector3) -> VoxelIndex?
+pub fn Mesh3D::maximum(Self) -> VoxelValue
+pub fn Mesh3D::new(Vector3, Vector3, Int, Int, Int) -> Self
+pub fn Mesh3D::nonzero_values(Self, Double) -> Array[VoxelValue]
+pub fn Mesh3D::normalized(Self) -> Array[Double]
+pub fn Mesh3D::score_at(Self, VoxelIndex) -> Double
+pub fn Mesh3D::total_score(Self) -> Double
+pub fn Mesh3D::trilinear(Self, Vector3) -> Double
+
 pub(all) struct MonteCarloPlan {
   histories : Int
   batches : Int
@@ -869,6 +3161,24 @@ pub fn OnlineStatistics::new() -> Self
 pub fn OnlineStatistics::standard_deviation(Self) -> Double
 pub fn OnlineStatistics::standard_error(Self) -> Double
 pub fn OnlineStatistics::variance(Self) -> Double
+
+pub(all) struct OptimizationCandidate {
+  design : ShieldingDesign
+  mass_grams : Double
+  cost_index : Double
+  dose_rate : Double
+  score : Double
+  feasible : Bool
+} derive(@debug.Debug)
+
+pub(all) struct OptimizationReport {
+  candidates : Array[OptimizationCandidate]
+  pareto_front : Array[OptimizationCandidate]
+  selected : OptimizationCandidate?
+  objective : DesignObjective
+  iterations : Int
+  converged : Bool
+} derive(@debug.Debug)
 
 pub struct PRNG {
   mut state : Int64
@@ -903,6 +3213,31 @@ pub(all) enum ParticleStatus {
   Backscattered
 } derive(Eq, @debug.Debug)
 
+pub(all) struct PhysicalQuantity {
+  value : Double
+  unit : String
+} derive(@debug.Debug)
+
+pub(all) struct Plane3D {
+  point : Vector3
+  normal : Vector3
+} derive(@debug.Debug)
+pub fn Plane3D::new(Vector3, Vector3) -> Self
+
+pub(all) struct ProtectionLimit {
+  name : String
+  annual_limit_gy : Double
+  warning_fraction : Double
+} derive(@debug.Debug)
+pub fn ProtectionLimit::new(String, Double, Double) -> Self
+
+pub(all) struct QualityGate {
+  name : String
+  passed : Bool
+  severity : AuditSeverity
+  message : String
+} derive(@debug.Debug)
+
 pub(all) struct QualityMetrics {
   probability_conservation : Bool
   energy_conservation : Bool
@@ -910,6 +3245,29 @@ pub(all) struct QualityMetrics {
   tally_dimensions_valid : Bool
   warnings : Int
   errors : Int
+} derive(@debug.Debug)
+
+pub(all) struct QualityReport {
+  gates : Array[QualityGate]
+  passed : Bool
+  errors : Int
+  warnings : Int
+  release_ready : Bool
+} derive(@debug.Debug)
+
+pub(all) struct Ray3D {
+  origin : Vector3
+  direction : Vector3
+} derive(@debug.Debug)
+pub fn Ray3D::new(Vector3, Vector3) -> Self
+
+pub(all) struct RayHit {
+  entry : Double
+  exit : Double
+  point : Vector3
+  normal : Vector3
+  surface : String
+  intersects : Bool
 } derive(@debug.Debug)
 
 pub(all) struct RayInterval {
@@ -928,6 +3286,36 @@ pub fn RectangularAperture::area(Self) -> Double
 pub fn RectangularAperture::contains(Self, Vector3) -> Bool
 pub fn RectangularAperture::new(Double, Double, Vector3, Vector3) -> Self
 pub fn RectangularAperture::plane_distance(Self, Vector3, Vector3) -> Double?
+
+pub(all) struct RegressionModel {
+  coefficients : Array[Double]
+  r_squared : Double
+  rmse : Double
+  samples : Int
+  valid : Bool
+} derive(@debug.Debug)
+
+pub(all) struct RegressionPoint {
+  x : Double
+  y : Double
+  weight : Double
+  label : String
+} derive(@debug.Debug)
+
+pub(all) struct ReplicateResult {
+  index : Int
+  seed : Int64
+  result : TransportResult
+  elapsed_seconds : Double
+} derive(@debug.Debug)
+
+pub(all) struct ReplicateSummary {
+  replicates : Array[ReplicateResult]
+  transmission_statistics : OnlineStatistics
+  deposition_statistics : OnlineStatistics
+  combined : TransportResult
+  converged : Bool
+} derive(@debug.Debug)
 
 pub(all) struct SensitivityPoint {
   parameter : String
@@ -982,6 +3370,58 @@ pub fn SourceConfig::planar(EnergySpectrum, Vector3, Vector3, Double) -> Self
 pub fn SourceConfig::sample_particle(Self, PRNG) -> Particle
 pub fn SourceConfig::with_weight(Self, Double) -> Self
 
+pub(all) struct SourcePulse {
+  start_seconds : Double
+  duration_seconds : Double
+  activity_bq : Double
+  seed : Int64
+} derive(@debug.Debug)
+pub fn SourcePulse::histories(Self) -> Double
+pub fn SourcePulse::rate_at(Self, Double) -> Double
+
+pub(all) struct SpectrumBin {
+  lower_mev : Double
+  upper_mev : Double
+  mut counts : Double
+  mut weighted_energy : Double
+} derive(@debug.Debug)
+
+pub(all) struct Sphere3D {
+  center : Vector3
+  radius : Double
+} derive(@debug.Debug)
+pub fn Sphere3D::contains(Self, Vector3) -> Bool
+pub fn Sphere3D::new(Vector3, Double) -> Self
+
+pub(all) struct TimeDosePoint {
+  time_seconds : Double
+  value : Double
+  uncertainty : Double
+} derive(@debug.Debug)
+
+pub(all) struct TimeDoseSeries {
+  points : Array[TimeDosePoint]
+  integral : Double
+  peak : Double
+  peak_time_seconds : Double
+} derive(@debug.Debug)
+pub fn TimeDoseSeries::value_at(Self, Double) -> Double
+
+pub(all) enum TimeUnit {
+  Second
+  Minute
+  Hour
+  Day
+} derive(Eq, @debug.Debug)
+
+pub(all) struct TimeWindow {
+  start_seconds : Double
+  end_seconds : Double
+} derive(@debug.Debug)
+pub fn TimeWindow::contains(Self, Double) -> Bool
+pub fn TimeWindow::duration(Self) -> Double
+pub fn TimeWindow::new(Double, Double) -> Self
+
 pub(all) struct TransportEvent {
   step_index : Int
   layer_index : Int
@@ -1001,6 +3441,17 @@ pub(all) struct TransportHistory {
   deposited_energy : Double
   events : Array[TransportEvent]
 } derive(@debug.Debug)
+
+pub(all) struct TransportJob {
+  name : String
+  options : TransportOptions
+  partitions : Array[JobPartition]
+  requested_histories : Int
+  created_at : String
+} derive(@debug.Debug)
+pub fn TransportJob::new(String, TransportOptions, Int, String) -> Self
+pub fn TransportJob::partition(Self, Int) -> JobPartition?
+pub fn TransportJob::partitioned_histories(Self) -> Int
 
 pub(all) struct TransportOptions {
   source : SourceConfig
@@ -1052,6 +3503,22 @@ pub(all) struct UncertaintyEstimate {
   maximum : Double
 } derive(@debug.Debug)
 
+pub(all) struct ValidationCase {
+  name : String
+  expected : Double
+  observed : Double
+  absolute_tolerance : Double
+  relative_tolerance : Double
+} derive(@debug.Debug)
+
+pub(all) struct ValidationReport {
+  cases : Array[ValidationCase]
+  passed : Int
+  failed : Int
+  maximum_relative_error : Double
+  accepted : Bool
+} derive(@debug.Debug)
+
 pub(all) struct VarianceReductionConfig {
   window : WeightWindow
   russian_roulette : Bool
@@ -1080,6 +3547,18 @@ pub fn Vector3::scale(Self, Double) -> Self
 pub fn Vector3::subtract(Self, Self) -> Self
 pub fn Vector3::z_sign(Self) -> Int
 pub fn Vector3::zero() -> Self
+
+pub(all) struct VoxelIndex {
+  i : Int
+  j : Int
+  k : Int
+} derive(Eq, @debug.Debug)
+
+pub(all) struct VoxelValue {
+  index : VoxelIndex
+  center : Vector3
+  score : Double
+} derive(@debug.Debug)
 
 pub(all) struct WeightWindow {
   minimum : Double

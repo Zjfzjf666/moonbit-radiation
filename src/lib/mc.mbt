@@ -82,8 +82,30 @@ fn rotate_direction(dir : Vector3, cos_theta : Double, phi : Double) -> Vector3 
 }
 
 ///|
+fn empty_mc_result(layer_count : Int) -> MCResult {
+  MCResult::{
+    transmission_fraction: 0.0,
+    transmission_sem: 0.0,
+    absorbed_fraction: 0.0,
+    backscatter_fraction: 0.0,
+    mean_transmitted_energy: 0.0,
+    energy_deposition: Array::make(layer_count, 0.0),
+    histories: [],
+  }
+}
+
+///|
 /// Runs the Monte Carlo simulation based on configuration.
 pub fn run_simulation(config : MCConfig) -> MCResult {
+  let valid = try {
+    validate_mc_config(config)
+    true
+  } catch {
+    _ => false
+  }
+  if !valid {
+    return empty_mc_result(config.layers.length())
+  }
   let prng = PRNG::new(config.seed)
   let num_layers = config.layers.length()
 
@@ -96,7 +118,16 @@ pub fn run_simulation(config : MCConfig) -> MCResult {
 
   // For batch-variance statistical error estimation
   let m = config.batch_count
-  let batch_size = config.num_histories / m
+  let batch_sizes = Array::make(m, config.num_histories / m)
+  let mut remainder = config.num_histories % m
+  let mut batch_setup = 0
+  while batch_setup < m {
+    if remainder > 0 {
+      batch_sizes[batch_setup] = batch_sizes[batch_setup] + 1
+      remainder = remainder - 1
+    }
+    batch_setup = batch_setup + 1
+  }
   let batch_trans_rates = Array::make(m, 0.0)
 
   let recorded_histories = []
@@ -111,11 +142,12 @@ pub fn run_simulation(config : MCConfig) -> MCResult {
 
   // Iterate over batches
   let mut b = 0
+  let mut history_offset = 0
   while b < m {
     let mut batch_trans = 0
     let mut h = 0
-    while h < batch_size {
-      let history_id = b * batch_size + h
+    while h < batch_sizes[b] {
+      let history_id = history_offset + h
       let particle = Particle::{
         position: Vector3::new(0.0, 0.0, 0.0),
         direction: Vector3::new(0.0, 0.0, 1.0),
@@ -303,7 +335,8 @@ pub fn run_simulation(config : MCConfig) -> MCResult {
     }
 
     // Record batch transmission rate
-    batch_trans_rates[b] = batch_trans.to_double() / batch_size.to_double()
+    batch_trans_rates[b] = batch_trans.to_double() / batch_sizes[b].to_double()
+    history_offset = history_offset + batch_sizes[b]
     b = b + 1
   }
 
@@ -314,7 +347,7 @@ pub fn run_simulation(config : MCConfig) -> MCResult {
     sum_rates = sum_rates + batch_trans_rates[i]
     i = i + 1
   }
-  let mean_trans = sum_rates / m.to_double()
+  let mean_trans = total_transmitted / config.num_histories.to_double()
 
   let mut sum_sq_diff = 0.0
   let mut j = 0
@@ -323,8 +356,12 @@ pub fn run_simulation(config : MCConfig) -> MCResult {
     sum_sq_diff = sum_sq_diff + diff * diff
     j = j + 1
   }
-  let var_batch = sum_sq_diff / (m.to_double() - 1.0)
-  let sem_trans = (var_batch / m.to_double()).sqrt()
+  let sem_trans = if m < 2 {
+    0.0
+  } else {
+    let var_batch = sum_sq_diff / (m.to_double() - 1.0)
+    (var_batch / m.to_double()).sqrt()
+  }
 
   // Normalize energy deposition per history
   let final_energy_dep = Array::make(num_layers, 0.0)

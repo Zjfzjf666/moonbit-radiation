@@ -1,6 +1,6 @@
-name = "zhangjunfen/radiation"
+name = "Zjfzjf666/radiation"
 
-version = "0.1.0"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -10,4 +10,4 @@ license = "Apache-2.0"
 
 keywords = [ "radiation", "monte-carlo", "shielding", "physics" ]
 
-description = "Radiation transport and shielding estimation library in MoonBit."
+description = "Radiation transport, shielding analysis, dosimetry, and uncertainty tools in MoonBit."

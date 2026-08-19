@@ -1,225 +1,142 @@
-// CLI executable for moonbit-radiation library
-
 ///|
-fn format_double(val : Double, decimals : Int) -> String {
-  if val.is_nan() {
+fn format_double(value : Double, decimals : Int) -> String {
+  if value.is_nan() {
     return "NaN"
   }
-  if val.is_inf() {
+  if value.is_inf() {
     return "Inf"
   }
-  if val < 0.0 {
-    return "-" + format_double(-val, decimals)
+  if value < 0.0 {
+    return "-" + format_double(-value, decimals)
   }
-
   let mut factor = 1.0
-  let mut i = 0
-  while i < decimals {
+  let mut index = 0
+  while index < decimals {
     factor = factor * 10.0
-    i = i + 1
+    index = index + 1
   }
-  let rounded = (val * factor + 0.5).floor()
-  let int_part = rounded.to_int()
-  let s = int_part.to_string()
-  let len = s.length()
-  if decimals > 0 {
-    if len <= decimals {
-      let mut pad = "0."
-      let mut j = 0
-      while j < decimals - len {
-        pad = pad + "0"
-        j = j + 1
-      }
-      pad + s
-    } else {
-      let int_str = s.sub(start=0, end=len - decimals).to_owned()
-      let frac_str = s.sub(start=len - decimals, end=len).to_owned()
-      int_str + "." + frac_str
+  let rounded = (value * factor + 0.5).floor().to_int()
+  let digits = rounded.to_string()
+  if decimals == 0 {
+    return digits
+  }
+  if digits.length() <= decimals {
+    let mut prefix = "0."
+    let mut padding = 0
+    while padding < decimals - digits.length() {
+      prefix = prefix + "0"
+      padding = padding + 1
     }
-  } else {
-    s
+    return prefix + digits
+  }
+  let split = digits.length() - decimals
+  digits.sub(start=0, end=split).to_owned() +
+  "." +
+  digits.sub(start=split, end=digits.length()).to_owned()
+}
+
+///|
+fn status_name(status : @lib.ParticleStatus) -> String {
+  match status {
+    @lib.ParticleStatus::Transmitted => "transmitted"
+    @lib.ParticleStatus::Absorbed => "absorbed"
+    @lib.ParticleStatus::Backscattered => "backscattered"
+    @lib.ParticleStatus::Active => "active"
   }
 }
 
 ///|
 fn main {
-  println("================================================================")
-  println("   MoonBit Radiation Transport & Shielding Estimation Library   ")
-  println("================================================================")
+  println("MoonBit Radiation Transport and Shielding")
+  println("===========================================")
 
-  // 1. Configure the shielding configuration
-  let pb = @lib.Material::lead()
-  let concrete = @lib.Material::concrete()
+  let energy = 1.25
+  let layers = @lib.lead_concrete_wall(5.0, 20.0)
+  let stack = @lib.LayerStack::from_layers(layers)
+  let narrow_beam = stack.analytic_transmission(energy)
+  let buildup = stack.analytic_buildup_transmission(energy)
+  let total_thickness = stack.total_thickness
 
-  let layer1 = @lib.ShieldingLayer::{ material: pb, thickness: 5.0 } // 5 cm Lead
-  let layer2 = @lib.ShieldingLayer::{ material: concrete, thickness: 20.0 } // 20 cm Concrete
-  let layers = [layer1, layer2]
-
-  let source_energy = 1.25 // MeV (Average energy of Co-60 source)
-
-  println("Physical Shielding Geometry Configuration:")
+  println("Scenario: 5 cm lead + 20 cm concrete slab")
+  println("Reference energy: " + format_double(energy, 2) + " MeV")
   println(
-    "  Source Gamma-Ray Energy: " + format_double(source_energy, 2) + " MeV",
+    "Total thickness: " +
+    format_double(total_thickness, 1) +
+    " cm, " +
+    "areal density: " +
+    format_double(@lib.areal_density(layers), 2) +
+    " g/cm2",
   )
   println(
-    "  Layer 1: " +
-    layer1.material.name +
-    " (" +
-    format_double(layer1.thickness, 1) +
-    " cm)",
-  )
-  println(
-    "  Layer 2: " +
-    layer2.material.name +
-    " (" +
-    format_double(layer2.thickness, 1) +
-    " cm)",
-  )
-  println("----------------------------------------------------------------")
-
-  // 2. Analytical Calculations
-  println(
-    "Material Cross-Sections at " + format_double(source_energy, 2) + " MeV:",
-  )
-
-  let pb_mu = pb.get_total_mu(source_energy)
-  let pb_hvl = @lib.half_value_layer(pb_mu)
-  let pb_tvl = @lib.tenth_value_layer(pb_mu)
-
-  let conc_mu = concrete.get_total_mu(source_energy)
-  let conc_hvl = @lib.half_value_layer(conc_mu)
-  let conc_tvl = @lib.tenth_value_layer(conc_mu)
-
-  println("  Lead:")
-  println("    Linear Attenuation (mu): " + format_double(pb_mu, 5) + " cm^-1")
-  println("    Half-Value Layer (HVL):  " + format_double(pb_hvl, 4) + " cm")
-  println("    Tenth-Value Layer (TVL): " + format_double(pb_tvl, 4) + " cm")
-
-  println("  Concrete:")
-  println(
-    "    Linear Attenuation (mu): " + format_double(conc_mu, 5) + " cm^-1",
-  )
-  println("    Half-Value Layer (HVL):  " + format_double(conc_hvl, 4) + " cm")
-  println("    Tenth-Value Layer (TVL): " + format_double(conc_tvl, 4) + " cm")
-
-  // Analytical multi-layer shielding result
-  let i0 = 1.0
-  let i_analytical = @lib.multi_layer_attenuation(i0, layers, source_energy)
-  let i_no_buildup = i0 *
-    @math.exp(-(pb_mu * layer1.thickness + conc_mu * layer2.thickness))
-
-  println("----------------------------------------------------------------")
-  println("Analytical Attenuation Estimation (Broder's Buildup Formula):")
-  println(
-    "  Transmitted Intensity (No Buildup): " +
-    format_double(i_no_buildup * 100.0, 4) +
+    "Analytical narrow-beam transmission: " +
+    format_double(narrow_beam * 100.0, 5) +
     "%",
   )
   println(
-    "  Transmitted Intensity (With Buildup): " +
-    format_double(i_analytical * 100.0, 4) +
+    "Analytical buildup transmission:      " +
+    format_double(buildup * 100.0, 5) +
     "%",
   )
 
-  // 3. Monte Carlo Simulation
-  println("----------------------------------------------------------------")
-  println("Running Monte Carlo Simulation (Woodcock Tracking)...")
-
-  let config = @lib.MCConfig::{
-    source_energy,
-    layers,
-    num_histories: 20000,
-    batch_count: 20,
-    seed: 9876543210L,
-    record_histories: true,
-  }
-
-  let mc_result = @lib.run_simulation(config)
-
-  println("Monte Carlo Simulation Results (20,000 histories):")
+  let options = @lib.demo_transport_options(5000)
+  let result = @lib.run_transport(options)
+  let quality = @lib.quality_metrics(result, layers, 1.2525)
+  println("")
+  println("Monte Carlo run: " + result.histories.to_string() + " histories")
   println(
-    "  Transmission Rate (Fraction):  " +
-    format_double(mc_result.transmission_fraction * 100.0, 4) +
-    "%",
+    "Transmission: " +
+    format_double(result.transmission_fraction * 100.0, 4) +
+    "% +/- " +
+    format_double(result.transmission_sem * 100.0, 4) +
+    "% SEM",
   )
   println(
-    "  Statistical Error (SEM):       ±" +
-    format_double(mc_result.transmission_sem * 100.0, 4) +
-    "%",
+    "Terminal status: transmitted=" +
+    result.transmitted.to_string() +
+    ", absorbed=" +
+    result.absorbed.to_string() +
+    ", backscattered=" +
+    result.backscattered.to_string() +
+    ", cutoff=" +
+    result.cutoff.to_string(),
   )
   println(
-    "  Absorbed Fraction:             " +
-    format_double(mc_result.absorbed_fraction * 100.0, 2) +
-    "%",
-  )
-  println(
-    "  Backscattered Fraction:        " +
-    format_double(mc_result.backscatter_fraction * 100.0, 2) +
-    "%",
-  )
-  println(
-    "  Mean Transmitted Energy:       " +
-    format_double(mc_result.mean_transmitted_energy, 4) +
-    " MeV",
-  )
-
-  println("  Energy Deposition per Layer:")
-  let dep1 = mc_result.energy_deposition[0]
-  let dep2 = mc_result.energy_deposition[1]
-  println(
-    "    Layer 1 (Lead):              " +
-    format_double(dep1, 5) +
+    "Mean deposited energy: " +
+    format_double(result.mean_deposited_energy, 6) +
     " MeV/history",
   )
   println(
-    "    Layer 2 (Concrete):          " +
-    format_double(dep2, 5) +
-    " MeV/history",
+    "Quality gates: probability=" +
+    quality.probability_conservation.to_string() +
+    ", energy=" +
+    quality.energy_conservation.to_string() +
+    ", geometry=" +
+    quality.geometry_valid.to_string() +
+    ", errors=" +
+    quality.errors.to_string(),
   )
 
-  // 4. Sample Particle History Logs
-  println("----------------------------------------------------------------")
-  println("Sample Particle History Logs (Compton scattering progression):")
-
-  let histories = mc_result.histories
-  let num_hist = histories.length()
-  let mut h_idx = 0
-  while h_idx < num_hist && h_idx < 3 {
-    let hist = histories[h_idx]
-    println("  Particle History #" + hist.id.to_string() + ":")
-    let num_steps = hist.steps.length()
-    let mut s_idx = 0
-    while s_idx < num_steps {
-      let step = hist.steps[s_idx]
-      let event_str = match step.event_type {
-        @lib.InteractionType::Source => "Source Creation "
-        @lib.InteractionType::Photoelectric => "Photoelectric Abs"
-        @lib.InteractionType::Compton => "Compton Scatter "
-        @lib.InteractionType::PairProduction => "Pair Production "
-        @lib.InteractionType::Escape => "Backscattered   "
-        @lib.InteractionType::Transmit => "Transmitted     "
-      }
-      let pos_str = "(" +
-        format_double(step.position.x, 2) +
-        ", " +
-        format_double(step.position.y, 2) +
-        ", " +
-        format_double(step.position.z, 2) +
-        ")"
-      println(
-        "    Step " +
-        s_idx.to_string() +
-        ": " +
-        event_str +
-        " at pos=" +
-        pos_str +
-        ", Energy=" +
-        format_double(step.energy, 4) +
-        " MeV",
-      )
-      s_idx = s_idx + 1
-    }
-    h_idx = h_idx + 1
+  println("")
+  println("Recorded history sample:")
+  let mut history_index = 0
+  while history_index < result.recorded_histories.length() {
+    let history = result.recorded_histories[history_index]
+    println(
+      "  #" +
+      history.id.to_string() +
+      " " +
+      status_name(history.status) +
+      ", path=" +
+      format_double(history.path_length, 3) +
+      " cm, events=" +
+      history.events.length().to_string(),
+    )
+    history_index = history_index + 1
   }
-  println("================================================================")
+
+  println("")
+  println("Run the full verification suite with:")
+  println("  moon check --target all --deny-warn")
+  println("  moon test --target native --deny-warn")
+  println("===========================================")
 }

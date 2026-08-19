@@ -1,26 +1,689 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "zhangjunfen/radiation/src/lib"
+package "Zjfzjf666/radiation/src/lib"
 
 import {
   "moonbitlang/core/debug",
 }
 
 // Values
+pub fn absorbed_energy_fluence(Material, Double, Double, Double) -> Double
+
+pub fn air_lead_collimator(Double, Double) -> Array[ShieldingLayer]
+
+pub fn analytical_absorbed_profile(Material, Double, Double, Int, Double) -> Array[(Double, Double)]
+
+pub fn anticipated_transmission_sem(Double, Int) -> Double
+
+pub fn apply_weight_window(Double, WeightWindow, PRNG) -> WeightedParticle
+
+pub fn approximate_mass_energy_absorption(Material, Double) -> Double
+
+pub fn areal_attenuation_coefficient(Array[ShieldingLayer], Double) -> Double
+
+pub fn areal_density(Array[ShieldingLayer]) -> Double
+
+pub fn assess_shielding(Array[ShieldingLayer], Double) -> ShieldingAssessment
+
+pub fn attenuation_per_areal_density(Material, Double) -> Double
+
+pub fn audit_layers(Array[ShieldingLayer]) -> AuditReport
+
+pub fn audit_material(Material) -> AuditReport
+
+pub fn audit_mc_result(MCResult) -> Bool
+
+pub fn audit_report_text(AuditReport) -> String
+
+pub fn audit_transport(TransportResult) -> AuditReport
+
+pub fn audit_transport_result(TransportResult) -> Bool
+
+pub fn average_deposit_fraction(Material, Double) -> Double
+
+pub fn benchmark_markdown(BenchmarkReport) -> String
+
+pub fn bremsstrahlung_spectrum(Double, Double, Int) -> EnergySpectrum
+
 pub fn buildup_factor_taylor(Double, Double, String) -> Double
+
+pub fn buildup_multiplier(Material, Double, Double) -> Double
+
+pub fn calibration_energies() -> Array[Double]
+
+pub fn cesium_137_point_source() -> SourceConfig
+
+pub fn choose_batch_count(Int, Int, Int) -> Int
+
+pub fn choose_lightest_design(Array[ShieldingDesign], Double, Double) -> ShieldingDesign?
+
+pub fn choose_strongest_design(Array[ShieldingDesign]) -> ShieldingDesign?
+
+pub fn choose_thinnest_design(Array[ShieldingDesign], Double) -> ShieldingDesign?
+
+pub fn clamp_probability(Double) -> Double
+
+pub fn clipped_aperture_area(RectangularAperture, Vector3, Vector3) -> Double
+
+pub fn cobalt_60_pencil_source() -> SourceConfig
+
+pub fn combine_spectra(EnergySpectrum, EnergySpectrum, Double, Double) -> EnergySpectrum
+
+pub fn compare_analytical_models(Array[ShieldingLayer], Double) -> (Double, Double, Double)
+
+pub fn compare_analytical_with_mc(Array[ShieldingLayer], Double, Int, Int64) -> ComparisonReport
+
+pub fn compare_materials(Array[Material], Double, Double) -> Array[MaterialMetric]
+
+pub fn compton_cosine_from_energies(Double, Double) -> Double
+
+pub fn compton_recoil_energy(Double, Double) -> Double
+
+pub fn compton_scattered_energy(Double, Double) -> Double
+
+pub fn confidence_from_batches(Array[Double]) -> ConfidenceInterval
+
+pub fn cosine_between(Vector3, Vector3) -> Double
+
+pub fn cross_section_snapshot(Material, Double) -> CrossSectionSnapshot
+
+pub fn cross_section_snapshots(Double) -> Array[CrossSectionSnapshot]
+
+pub fn cumulative_spectrum_probability(EnergySpectrum, Double) -> Double
+
+pub fn cumulative_transmission(Array[ShieldingLayer], Double) -> Array[Double]
+
+pub fn cutoff_fraction(TransportResult) -> Double
+
+pub fn cutoff_survival_weight(Double, Double) -> Double
+
+pub fn demo_transport_options(Int) -> TransportOptions
+
+pub fn density_scenarios(Material, Double, Int, Int64) -> Array[Material]
+
+pub fn deposition_by_event_type(TransportResult) -> Array[(InteractionType, Double)]
+
+pub fn depth_for_transmission(Material, Double, Double) -> Double
+
+pub fn design_areal_density(ShieldingDesign) -> Double
+
+pub fn design_at_target(Material, Double, Double) -> ShieldingDesign
+
+pub fn design_mass_grams(ShieldingDesign, Double) -> Double
+
+pub fn design_meets_target(ShieldingDesign, Double) -> Bool
+
+pub fn design_result_text(DesignSearchResult) -> String
+
+pub fn design_target(Double) -> Double
+
+pub fn design_transmission_margin(ShieldingDesign, Double) -> Double
+
+pub fn direction_from_angles(Double, Double) -> Vector3
+
+pub fn dose_profile_from_mesh(Mesh1D, Material, Double, Double, Int) -> DepthDoseProfile
+
+pub fn dose_rate_from_deposition(Double, Double, Double) -> Double
+
+pub fn dose_report_csv(DoseReport) -> String
+
+pub let electron_rest_energy_mev : Double
+
+pub fn emitted_histories(Double, Double, Double) -> Double
+
+pub fn energy_balance(TransportResult, Double) -> EnergyBalance
+
+pub fn energy_curve_csv(EnergyCurve) -> String
+
+pub fn energy_grid(EnergyScanConfig) -> Array[Double]
+
+pub fn energy_joule_to_mev(Double) -> Double
+
+pub fn energy_mev_to_joule(Double) -> Double
+
+pub fn energy_sensitivity(Array[ShieldingLayer], Double, Double) -> SensitivityPoint
+
+pub fn energy_weighted_transmission(EnergySpectrum, Array[ShieldingLayer]) -> Double
+
+pub fn estimated_step_limit(Array[ShieldingLayer], Double, Double) -> Int
+
+pub fn estimated_transmission_error(Double, Int) -> Double
+
+pub fn evaluate_design(Array[ShieldingLayer], Double, Double) -> ShieldingDesign
+
+pub fn evaluate_material_grid(Material, Double, Double, Double, Double) -> Array[ShieldingDesign]
+
+pub fn evaluate_two_material_grid(Material, Material, Double, Double, Double, Double, Double) -> Array[ShieldingDesign]
+
+pub fn event_depth_histogram(TransportResult, Double, Double, Int) -> Histogram
+
+pub fn expected_collision_count(Array[ShieldingLayer], Double) -> Double
 
 pub fn exponential_attenuation(Double, Double, Double) -> Double
 
+pub fn filter_spectrum(EnergySpectrum, Material, Double) -> EnergySpectrum
+
+pub fn filter_stack_spectrum(EnergySpectrum, Array[ShieldingLayer]) -> EnergySpectrum
+
+pub fn finite_difference(Double, Double, Double, Double) -> Double
+
+pub fn first_line_at_or_above(EnergySpectrum, Double) -> EnergyLine?
+
+pub fn fluence_from_energy_fluence(EnergySpectrum, Double) -> Double
+
+pub fn forced_collision_layers(Array[ShieldingLayer], Double) -> Array[(Double, Double)]
+
+pub fn forced_collision_transmission(Material, Double, Double) -> (Double, Double)
+
+pub fn geometric_buildup(Double, Int) -> Double
+
 pub fn half_value_layer(Double) -> Double
+
+pub fn histories_for_sem(Double, Double) -> Int
+
+pub fn histories_with_compton(TransportResult) -> Int
+
+pub fn hvls_from_transmission(Double) -> Double
+
+pub fn integrate_transmission_over_energy(Material, EnergyInterval, Double, Int) -> Double
+
+pub fn interaction_fractions(InteractionTally) -> (Double, Double, Double)
+
+pub fn interaction_tally_markdown(Array[InteractionTally]) -> String
+
+pub fn interpolate_curve(EnergyCurve, Double) -> Double
+
+pub fn interval_average_mu(Material, EnergyInterval) -> Double
+
+pub fn inverse_square_fluence(Double, Double) -> Double
+
+pub fn inverse_square_rate(Double, Double, Double) -> Double
+
+pub fn inverse_square_scale(Double, Double, Double) -> Double
+
+pub fn iron_concrete_wall(Double, Double) -> Array[ShieldingLayer]
+
+pub fn is_monotone_non_increasing(Array[Double]) -> Bool
+
+pub fn kerma_from_energy_fluence(Double, Double) -> Double
+
+pub fn klein_nishina_weight(Double, Double) -> Double
+
+pub fn layer_deposition_fractions(TransportResult) -> Array[Double]
+
+pub fn layer_depth_dose_profile(TransportResult, Array[ShieldingLayer], Double, Double) -> DepthDoseProfile
+
+pub fn layer_mass_grams(ShieldingLayer, Double) -> Double
+
+pub fn layer_optical_depths(Array[ShieldingLayer], Double) -> Array[Double]
+
+pub fn lead_concrete_wall(Double, Double) -> Array[ShieldingLayer]
+
+pub fn legacy_to_transport_result(MCResult, Int) -> TransportResult
+
+pub fn linear_mu_mm(Material, Double) -> Double
+
+pub fn low_discrepancy_energies(Double, Double, Int) -> Array[Double]
+
+pub fn make_dose_report(TransportResult, Array[ShieldingLayer], Double, Double) -> DoseReport
+
+pub fn material_energy_designs(Material, Array[Double], Double, Double) -> Array[ShieldingDesign]
+
+pub fn material_sensitivity(Array[ShieldingLayer], Double, Int, Material) -> SensitivityPoint
+
+pub fn material_summary(Material, Double) -> String
+
+pub fn maximum_response_difference(Array[Double], Array[Double]) -> Double
+
+pub fn mean_batch_size(Int, Int) -> Double
+
+pub fn merge_transport_results(TransportResult, TransportResult) -> TransportResult
+
+pub let mev_to_joule : Double
+
+pub fn mix_materials(Array[Material], Array[Double], String, Double) -> Material
 
 pub fn multi_layer_attenuation(Double, Array[ShieldingLayer], Double) -> Double
 
+pub fn normalize_mesh_scores(Mesh1D, Int) -> Array[Double]
+
+pub fn oblique_half_value_layer(Material, Double, Double) -> Double
+
+pub fn oblique_slab_path(Double, Double) -> Double
+
+pub fn oblique_stack_transmission(Array[ShieldingLayer], Double, Double) -> Double
+
+pub fn pair_production_allowed(Double) -> Bool
+
+pub fn path_by_status(TransportResult) -> Array[(ParticleStatus, Double)]
+
+pub fn perturb_positive(Double, Double, PRNG) -> Double
+
+pub fn photon_dose_coefficient(Material, Double) -> Double
+
+pub fn photon_wavelength_nm(Double) -> Double
+
+pub fn plan_monte_carlo(Double, Double, Int, Bool, Int) -> MonteCarloPlan
+
+pub fn point_source_shielded_fluence(Double, Double, Material, Double, Double) -> Double
+
+pub fn probability_interval(UncertaintyEstimate) -> (Double, Double)
+
+pub fn projected_footprint_area(RectangularAperture, Double) -> Double
+
+pub fn propagated_uncertainty(Array[SensitivityPoint], Array[Double]) -> Double
+
+pub fn quality_metrics(TransportResult, Array[ShieldingLayer], Double) -> QualityMetrics
+
+pub fn rank_materials(Array[Material], Double) -> Array[(String, Double)]
+
+pub fn rank_materials_by_areal_efficiency(Array[Material], Double) -> Array[Material]
+
+pub fn ray_box_interval(Vector3, Vector3, Vector3, Vector3) -> RayInterval
+
+pub fn real_collision_ratio(TransportResult, Int) -> Double
+
+pub fn reduction_to_transmission(Double) -> Double
+
+pub fn relative_finite_difference(Double, Double, Double, Double) -> Double
+
+pub fn repeated_legacy_runs(MCConfig, Int) -> Array[MCResult]
+
+pub fn replication_statistics(Array[MCResult]) -> OnlineStatistics
+
+pub fn required_material_thickness(Material, Double, Double) -> Double
+
+pub fn required_optical_depth(Double) -> Double
+
+pub fn resample_spectrum(EnergySpectrum, Double, Double, Int) -> EnergySpectrum
+
+pub fn residual_target_fraction(ShieldingDesign, Double) -> Double
+
+pub fn response_interval(Double, Double) -> (Double, Double)
+
+pub fn reverse_layers(Array[ShieldingLayer]) -> Array[ShieldingLayer]
+
 pub fn run_simulation(MCConfig) -> MCResult
+
+pub fn run_transport(TransportOptions) -> TransportResult
+
+pub fn safe_ratio(Double, Double) -> Double
+
+pub fn sample_analytical_uncertainty(Array[ShieldingLayer], Double, Double, Double, Int, Int64) -> UncertaintyEstimate
+
+pub fn sample_cone_direction(Vector3, Double, PRNG) -> Vector3
+
+pub fn sample_disk(Double, PRNG) -> Vector3
+
+pub fn sample_exponential(PRNG, Double) -> Double
+
+pub fn sample_free_path(Double, Double) -> Double
+
+pub fn sample_interaction(Material, Double, PRNG) -> InteractionType
+
+pub fn sample_isotropic_direction(PRNG) -> Vector3
+
+pub fn sample_normal(PRNG, Double, Double) -> Double
+
+pub fn sample_rectangle(Double, Double, PRNG) -> Vector3
+
+pub fn scale_layers(Array[ShieldingLayer], Double) -> Array[ShieldingLayer]
+
+pub fn scan_energy_response(Array[ShieldingLayer], EnergyScanConfig) -> EnergyCurve
+
+pub fn scenario_responses(Array[Material], Double, Double) -> Array[Double]
+
+pub fn score_energy(Double, Double) -> Bool
+
+pub fn search_lightest_two_material_grid(Material, Material, Double, Double, Double, Double, Double, Double) -> ShieldingDesign?
+
+pub fn search_materials(Array[Material], Double, Double, Double, Double) -> DesignSearchResult
+
+pub fn search_single_material(Material, Double, Double, Double, Double) -> DesignSearchResult
+
+pub fn search_two_layer_grid(Material, Material, Double, Double, Double, Double, Double) -> DesignSearchResult
+
+pub fn shielded_source_rate(Double, Double, Array[ShieldingLayer], Double) -> Double
+
+pub fn single_layer_buildup_transmission(Material, Double, Double) -> Double
+
+pub fn small_legacy_config(Int, Int64) -> MCConfig
+
+pub fn solve_thickness_for_transmission(Material, Double, Double, Double, Int) -> Double
+
+pub fn source_maximum_energy(SourceConfig) -> Double
+
+pub fn source_mean_energy(SourceConfig) -> Double
+
+pub fn source_path_in_stack(Array[ShieldingLayer], Vector3) -> Double
+
+pub fn spectrum_calculation_summary(EnergySpectrum) -> String
+
+pub fn spectrum_dose_coefficient(EnergySpectrum, Material) -> Double
+
+pub fn spectrum_energy_above(EnergySpectrum, Double) -> Double
+
+pub fn spectrum_energy_fluence(EnergySpectrum, Double) -> Double
+
+pub fn spectrum_probability_above(EnergySpectrum, Double) -> Double
+
+pub fn spectrum_probability_sum(EnergySpectrum) -> Double
+
+pub fn spectrum_quantile(EnergySpectrum, Double) -> Double
+
+pub fn spectrum_summary(EnergySpectrum) -> String
+
+pub fn spectrum_weighted_buildup(Array[ShieldingLayer], EnergySpectrum) -> Double
+
+pub fn spectrum_weighted_transmission(Array[ShieldingLayer], EnergySpectrum) -> Double
+
+pub fn standard_materials() -> Array[Material]
+
+pub fn statistics_of(Array[Double]) -> OnlineStatistics
+
+pub fn stratified_sample(Int, Int, PRNG) -> Double
+
+pub fn strongest_material(Double) -> Material
+
+pub fn summarize_history(TransportHistory) -> EventSummary
+
+pub fn summarize_recorded_events(TransportResult) -> EventSummary
+
+pub fn survival_bias_weight(Double, Material, Double, Double) -> Double
 
 pub fn tenth_value_layer(Double) -> Double
 
+pub fn thickness_at_target(Material, Double, Double) -> Double
+
+pub fn thickness_grid(Double, Double) -> Array[Double]
+
+pub fn thickness_parameter_sweep(Array[ShieldingLayer], Double, Double, Double, Int) -> Array[ParameterSweepPoint]
+
+pub fn thickness_response_surface(Array[ShieldingLayer], Double, Array[Double]) -> Array[(Double, Double)]
+
+pub fn thickness_sensitivity(Array[ShieldingLayer], Double, Int, Double) -> SensitivityPoint
+
+pub fn thickness_sensitivity_report(Array[ShieldingLayer], Double, Double) -> SensitivityReport
+
+pub fn threshold_spectrum(EnergySpectrum, Double) -> EnergySpectrum
+
+pub fn total_virtual_collisions(TransportResult) -> Int
+
+pub fn transmission_from_hvls(Double) -> Double
+
+pub fn transmission_to_db(Double) -> Double
+
+pub fn transmitted_energy_fluence(Array[ShieldingLayer], EnergySpectrum, Double) -> Double
+
+pub fn transmitted_energy_variance(EnergySpectrum, Array[ShieldingLayer]) -> Double
+
+pub fn transmitted_mean_energy(EnergySpectrum, Array[ShieldingLayer]) -> Double
+
+pub fn transport_configuration_text(TransportOptions) -> String
+
+pub fn transport_cost_proxy(Array[ShieldingLayer], Double, Int) -> Int
+
+pub fn transport_spectrum_analytically(EnergySpectrum, Array[ShieldingLayer]) -> EnergySpectrum
+
+pub fn transport_summary_text(TransportResult) -> String
+
+pub fn trim_spectrum_below(EnergySpectrum, Double) -> EnergySpectrum
+
+pub fn uncertainty_from_samples(Array[Double]) -> UncertaintyEstimate
+
+pub fn uncertainty_relative_width(UncertaintyEstimate) -> Double
+
+pub fn validate_energy(Double) -> Unit raise RadiationInputError
+
+pub fn validate_layer(ShieldingLayer) -> Unit raise RadiationInputError
+
+pub fn validate_layers(Array[ShieldingLayer]) -> Unit raise RadiationInputError
+
+pub fn validate_mc_config(MCConfig) -> Unit raise RadiationInputError
+
+pub fn validate_spectrum(EnergySpectrum) -> Unit raise RadiationInputError
+
+pub fn validate_transport_options(TransportOptions) -> Unit raise RadiationInputError
+
+pub fn van_der_corput(Int) -> Double
+
+pub fn water_phantom(Double) -> Array[ShieldingLayer]
+
+pub fn zero_variance_weight(Array[ShieldingLayer], Double) -> Double
+
 // Errors
+pub(all) suberror RadiationInputError {
+  EmptyLayerStack
+  NegativeThickness(thickness~ : Double)
+  NonFiniteEnergy(energy~ : Double)
+  NonPositiveEnergy(energy~ : Double)
+  NonPositiveHistoryCount(histories~ : Int)
+  InvalidBatchCount(batches~ : Int, histories~ : Int)
+  InvalidCutoff(cutoff~ : Double)
+  InvalidStepLimit(steps~ : Int)
+  EmptySpectrum
+  InvalidSpectrumProbability
+  InvalidDensity(density~ : Double)
+} derive(Eq, @debug.Debug)
 
 // Types and methods
+pub(all) struct AuditFinding {
+  severity : AuditSeverity
+  code : String
+  message : String
+  layer_index : Int
+  value : Double
+} derive(@debug.Debug)
+
+pub(all) struct AuditReport {
+  passed : Bool
+  findings : Array[AuditFinding]
+  checked_layers : Int
+} derive(@debug.Debug)
+pub fn AuditReport::count_severity(Self, AuditSeverity) -> Int
+pub fn AuditReport::status(Self) -> String
+
+pub(all) enum AuditSeverity {
+  Info
+  Warning
+  Error
+} derive(Eq, @debug.Debug)
+
+pub(all) enum BeamShape {
+  Pencil
+  Isotropic
+  Cone(half_angle~ : Double)
+  Planar(half_width~ : Double)
+} derive(Eq, @debug.Debug)
+
+pub(all) struct BenchmarkMeasurement {
+  name : String
+  histories : Int
+  elapsed_millis : Double
+  histories_per_second : Double
+  transmission_fraction : Double
+  transmission_sem : Double
+} derive(@debug.Debug)
+
+pub(all) struct BenchmarkReport {
+  toolchain : String
+  measurements : Array[BenchmarkMeasurement]
+} derive(@debug.Debug)
+
+pub(all) struct BoundaryDistance {
+  distance : Double
+  boundary_z : Double
+  leaving_index : Int
+  direction : Int
+} derive(@debug.Debug)
+
+pub(all) struct ComparisonReport {
+  energy : Double
+  analytical_transmission : Double
+  analytical_buildup : Double
+  monte_carlo_transmission : Double
+  monte_carlo_sem : Double
+  relative_difference : Double
+  within_two_sem : Bool
+} derive(@debug.Debug)
+
+pub(all) struct ConfidenceInterval {
+  mean : Double
+  standard_error : Double
+  lower_95 : Double
+  upper_95 : Double
+  samples : Int
+} derive(@debug.Debug)
+
+pub(all) struct CrossSectionBreakdown {
+  total : Double
+  photoelectric : Double
+  compton : Double
+  pair_production : Double
+} derive(@debug.Debug)
+pub fn CrossSectionBreakdown::dominant(Self) -> InteractionType
+pub fn CrossSectionBreakdown::modelled_total(Self) -> Double
+pub fn CrossSectionBreakdown::probability(Self, InteractionType) -> Double
+
+pub(all) struct CrossSectionSnapshot {
+  material_name : String
+  energy : Double
+  total : Double
+  photoelectric : Double
+  compton : Double
+  pair_production : Double
+  dominant : InteractionType
+} derive(@debug.Debug)
+
+pub(all) struct CylinderGeometry {
+  radius : Double
+  length : Double
+  center : Vector3
+  axis : Vector3
+} derive(@debug.Debug)
+pub fn CylinderGeometry::new(Double, Double, Vector3, Vector3) -> Self
+pub fn CylinderGeometry::ray_interval(Self, Vector3, Vector3) -> RayInterval
+pub fn CylinderGeometry::volume(Self) -> Double
+
+pub(all) struct DepthDosePoint {
+  depth_cm : Double
+  deposited_mev_per_history : Double
+  dose_gy_per_hour : Double
+} derive(@debug.Debug)
+
+pub(all) struct DepthDoseProfile {
+  points : Array[DepthDosePoint]
+  integral_dose_gy_per_hour : Double
+  peak_depth_cm : Double
+  peak_dose_gy_per_hour : Double
+} derive(@debug.Debug)
+pub fn DepthDoseProfile::peak(Self) -> DepthDosePoint?
+
+pub(all) struct DesignSearchResult {
+  target_transmission : Double
+  candidates_evaluated : Int
+  best_design : ShieldingDesign?
+  feasible : Bool
+} derive(@debug.Debug)
+
+pub(all) struct DoseReport {
+  source_rate_per_second : Double
+  beam_area_cm2 : Double
+  layers : Array[LayerDose]
+  total_dose_gy_per_hour : Double
+} derive(@debug.Debug)
+
+pub(all) struct EnergyBalance {
+  incident_mev : Double
+  transmitted_mev : Double
+  deposited_mev : Double
+  escaped_mev : Double
+  residual_mev : Double
+  relative_residual : Double
+  passed : Bool
+} derive(@debug.Debug)
+
+pub(all) struct EnergyCurve {
+  points : Array[EnergyCurvePoint]
+  minimum_transmission : Double
+  maximum_transmission : Double
+} derive(@debug.Debug)
+pub fn EnergyCurve::first_below(Self, Double) -> EnergyCurvePoint?
+pub fn EnergyCurve::integral(Self) -> Double
+pub fn EnergyCurve::length(Self) -> Int
+pub fn EnergyCurve::nearest(Self, Double) -> EnergyCurvePoint?
+pub fn EnergyCurve::point(Self, Int) -> EnergyCurvePoint?
+
+pub(all) struct EnergyCurvePoint {
+  energy : Double
+  transmission : Double
+  buildup_transmission : Double
+  attenuation_db : Double
+} derive(@debug.Debug)
+
+pub(all) struct EnergyInterval {
+  lower : Double
+  upper : Double
+} derive(@debug.Debug)
+
+pub(all) struct EnergyLine {
+  energy : Double
+  probability : Double
+} derive(@debug.Debug)
+pub fn EnergyLine::new(Double, Double) -> Self
+
+pub(all) struct EnergyScanConfig {
+  minimum_energy : Double
+  maximum_energy : Double
+  samples : Int
+  logarithmic : Bool
+} derive(@debug.Debug)
+pub fn EnergyScanConfig::new(Double, Double, Int, Bool) -> Self
+
+pub(all) struct EnergySpectrum {
+  lines : Array[EnergyLine]
+  total_probability : Double
+} derive(@debug.Debug)
+pub fn EnergySpectrum::cesium_137() -> Self
+pub fn EnergySpectrum::cobalt_60() -> Self
+pub fn EnergySpectrum::empty() -> Self
+pub fn EnergySpectrum::from_lines(Array[EnergyLine]) -> Self
+pub fn EnergySpectrum::length(Self) -> Int
+pub fn EnergySpectrum::line(Self, Int) -> EnergyLine?
+pub fn EnergySpectrum::maximum_energy(Self) -> Double
+pub fn EnergySpectrum::mean_energy(Self) -> Double
+pub fn EnergySpectrum::minimum_energy(Self) -> Double
+pub fn EnergySpectrum::mono(Double) -> Self
+pub fn EnergySpectrum::normalize(Self) -> Self
+pub fn EnergySpectrum::sample(Self, PRNG) -> Double
+pub fn EnergySpectrum::variance(Self) -> Double
+
+pub(all) struct EventSummary {
+  mut source : Int
+  mut photoelectric : Int
+  mut compton : Int
+  mut pair_production : Int
+  mut transmit : Int
+  mut escape : Int
+} derive(@debug.Debug)
+
+pub(all) struct Histogram {
+  lower : Double
+  upper : Double
+  bin_width : Double
+  counts : Array[Int]
+  mut underflow : Int
+  mut overflow : Int
+} derive(@debug.Debug)
+pub fn Histogram::add(Self, Double) -> Unit
+pub fn Histogram::add_array(Self, Array[Double]) -> Unit
+pub fn Histogram::bins(Self) -> Int
+pub fn Histogram::center_at(Self, Int) -> Double
+pub fn Histogram::count_at(Self, Int) -> Int
+pub fn Histogram::mode(Self) -> (Int, Int)
+pub fn Histogram::new(Double, Double, Int) -> Self
+pub fn Histogram::probability_at(Self, Int) -> Double
+pub fn Histogram::total(Self) -> Int
+
 pub(all) struct HistoryStep {
   position : Vector3
   energy : Double
@@ -28,7 +691,15 @@ pub(all) struct HistoryStep {
   event_type : InteractionType
 } derive(Eq, @debug.Debug)
 
-pub enum InteractionType {
+pub(all) struct InteractionTally {
+  mut photoelectric : Int
+  mut compton : Int
+  mut pair_production : Int
+  mut virtual_collisions : Int
+  mut boundary_crossings : Int
+} derive(@debug.Debug)
+
+pub(all) enum InteractionType {
   Source
   Photoelectric
   Compton
@@ -36,6 +707,45 @@ pub enum InteractionType {
   Escape
   Transmit
 } derive(Eq, @debug.Debug)
+
+pub(all) struct LayerBoundary {
+  index : Int
+  start_z : Double
+  end_z : Double
+  material_name : String
+} derive(@debug.Debug)
+
+pub(all) struct LayerDose {
+  layer_index : Int
+  material_name : String
+  deposited_energy_mev_per_history : Double
+  mass_grams : Double
+  dose_gy_per_history : Double
+  dose_rate_gy_per_hour : Double
+} derive(@debug.Debug)
+
+pub(all) enum LayerLocation {
+  OutsideBefore
+  Inside(index~ : Int, depth~ : Double)
+  OutsideAfter
+} derive(Eq, @debug.Debug)
+
+pub(all) struct LayerStack {
+  layers : Array[ShieldingLayer]
+  boundaries : Array[LayerBoundary]
+  total_thickness : Double
+} derive(@debug.Debug)
+pub fn LayerStack::analytic_buildup_transmission(Self, Double) -> Double
+pub fn LayerStack::analytic_transmission(Self, Double) -> Double
+pub fn LayerStack::from_layers(Array[ShieldingLayer]) -> Self
+pub fn LayerStack::layer(Self, Int) -> ShieldingLayer?
+pub fn LayerStack::length(Self) -> Int
+pub fn LayerStack::locate(Self, Double) -> LayerLocation
+pub fn LayerStack::material_at(Self, Double) -> (Material, Int)?
+pub fn LayerStack::next_boundary(Self, Vector3, Vector3) -> BoundaryDistance?
+pub fn LayerStack::optical_depth(Self, Double) -> Double
+pub fn LayerStack::thickness(Self) -> Double
+pub fn LayerStack::thickness_weighted_density(Self) -> Double
 
 pub(all) struct MCConfig {
   source_energy : Double
@@ -45,6 +755,10 @@ pub(all) struct MCConfig {
   seed : Int64
   record_histories : Bool
 } derive(@debug.Debug)
+pub fn MCConfig::with_batches(Self, Int) -> Self
+pub fn MCConfig::with_histories(Self, Int) -> Self
+pub fn MCConfig::with_recording(Self, Bool) -> Self
+pub fn MCConfig::with_seed(Self, Int64) -> Self
 
 pub(all) struct MCResult {
   transmission_fraction : Double
@@ -55,6 +769,9 @@ pub(all) struct MCResult {
   energy_deposition : Array[Double]
   histories : Array[ParticleHistory]
 } derive(@debug.Debug)
+pub fn MCResult::terminal_fraction(Self) -> Double
+pub fn MCResult::total_deposition(Self) -> Double
+pub fn MCResult::transmission_interval(Self) -> ConfidenceInterval
 
 pub(all) struct Material {
   name : String
@@ -67,6 +784,8 @@ pub(all) struct Material {
 } derive(@debug.Debug)
 pub fn Material::air() -> Self
 pub fn Material::concrete() -> Self
+pub fn Material::cross_sections(Self, Double) -> CrossSectionBreakdown
+pub fn Material::energy_range(Self) -> EnergyInterval
 pub fn Material::find_by_name(String) -> Self?
 pub fn Material::get_compton_mu(Self, Double) -> Double
 pub fn Material::get_pair_prod_mu(Self, Double) -> Double
@@ -74,7 +793,82 @@ pub fn Material::get_photoelectric_mu(Self, Double) -> Double
 pub fn Material::get_total_mu(Self, Double) -> Double
 pub fn Material::iron() -> Self
 pub fn Material::lead() -> Self
+pub fn Material::mass_attenuation(Self, Double) -> Double
+pub fn Material::mass_channel(Self, Double, InteractionType) -> Double
+pub fn Material::scaled(Self, String, Double) -> Self
+pub fn Material::table_checksum(Self) -> Double
 pub fn Material::water() -> Self
+
+pub(all) struct MaterialMetric {
+  material_name : String
+  density : Double
+  linear_mu : Double
+  hvl : Double
+  tvl : Double
+  required_thickness : Double
+} derive(@debug.Debug)
+
+pub(all) struct Mesh1D {
+  start : Double
+  end : Double
+  cell_width : Double
+  scores : Array[Double]
+  counts : Array[Int]
+} derive(@debug.Debug)
+pub fn Mesh1D::cells(Self) -> Int
+pub fn Mesh1D::deposit(Self, Double, Double) -> Unit
+pub fn Mesh1D::deposit_segment(Self, Double, Double, Double) -> Unit
+pub fn Mesh1D::index_at(Self, Double) -> Int?
+pub fn Mesh1D::maximum(Self) -> (Int, Double)
+pub fn Mesh1D::new(Double, Double, Int) -> Self
+pub fn Mesh1D::profile(Self) -> Array[(Double, Double)]
+pub fn Mesh1D::score_at(Self, Int) -> Double
+pub fn Mesh1D::total_score(Self) -> Double
+
+pub(all) struct Mesh2D {
+  min_x : Double
+  max_x : Double
+  min_y : Double
+  max_y : Double
+  cells_x : Int
+  cells_y : Int
+  scores : Array[Double]
+  counts : Array[Int]
+} derive(@debug.Debug)
+pub fn Mesh2D::deposit(Self, Double, Double, Double) -> Unit
+pub fn Mesh2D::index_at(Self, Double, Double) -> Int?
+pub fn Mesh2D::maximum(Self) -> (Int, Double)
+pub fn Mesh2D::new(Double, Double, Double, Double, Int, Int) -> Self
+pub fn Mesh2D::score_at(Self, Int) -> Double
+pub fn Mesh2D::total_score(Self) -> Double
+
+pub(all) struct MonteCarloPlan {
+  histories : Int
+  batches : Int
+  anticipated_sem : Double
+  memory_history_limit : Int
+  record_histories : Bool
+} derive(@debug.Debug)
+
+pub(all) struct OnlineStatistics {
+  mut samples : Int
+  mut sum : Double
+  mut sum_squares : Double
+  mut minimum : Double
+  mut maximum : Double
+} derive(@debug.Debug)
+pub fn OnlineStatistics::add(Self, Double) -> Unit
+pub fn OnlineStatistics::add_array(Self, Array[Double]) -> Unit
+pub fn OnlineStatistics::confidence_interval(Self) -> ConfidenceInterval
+pub fn OnlineStatistics::count(Self) -> Int
+pub fn OnlineStatistics::max(Self) -> Double
+pub fn OnlineStatistics::mean(Self) -> Double
+pub fn OnlineStatistics::merge(Self, Self) -> Unit
+pub fn OnlineStatistics::min(Self) -> Double
+pub fn OnlineStatistics::new() -> Self
+pub fn OnlineStatistics::standard_deviation(Self) -> Double
+pub fn OnlineStatistics::standard_error(Self) -> Double
+pub fn OnlineStatistics::variance(Self) -> Double
 
 pub struct PRNG {
   mut state : Int64
@@ -82,6 +876,12 @@ pub struct PRNG {
 pub fn PRNG::new(Int64) -> Self
 pub fn PRNG::next_double(Self) -> Double
 pub fn PRNG::next_int64(Self) -> Int64
+
+pub(all) struct ParameterSweepPoint {
+  parameter : Double
+  response : Double
+  optical_depth : Double
+} derive(@debug.Debug)
 
 pub(all) struct Particle {
   mut position : Vector3
@@ -96,17 +896,169 @@ pub(all) struct ParticleHistory {
   steps : Array[HistoryStep]
 } derive(Eq, @debug.Debug)
 
-pub enum ParticleStatus {
+pub(all) enum ParticleStatus {
   Active
   Absorbed
   Transmitted
   Backscattered
 } derive(Eq, @debug.Debug)
 
+pub(all) struct QualityMetrics {
+  probability_conservation : Bool
+  energy_conservation : Bool
+  geometry_valid : Bool
+  tally_dimensions_valid : Bool
+  warnings : Int
+  errors : Int
+} derive(@debug.Debug)
+
+pub(all) struct RayInterval {
+  entry : Double
+  exit : Double
+  intersects : Bool
+} derive(@debug.Debug)
+
+pub(all) struct RectangularAperture {
+  half_width : Double
+  half_height : Double
+  center : Vector3
+  normal : Vector3
+} derive(@debug.Debug)
+pub fn RectangularAperture::area(Self) -> Double
+pub fn RectangularAperture::contains(Self, Vector3) -> Bool
+pub fn RectangularAperture::new(Double, Double, Vector3, Vector3) -> Self
+pub fn RectangularAperture::plane_distance(Self, Vector3, Vector3) -> Double?
+
+pub(all) struct SensitivityPoint {
+  parameter : String
+  baseline : Double
+  perturbed : Double
+  response_baseline : Double
+  response_perturbed : Double
+  derivative : Double
+  relative_sensitivity : Double
+} derive(@debug.Debug)
+
+pub(all) struct SensitivityReport {
+  baseline_response : Double
+  points : Array[SensitivityPoint]
+} derive(@debug.Debug)
+
+pub(all) struct ShieldingAssessment {
+  energy : Double
+  total_thickness : Double
+  areal_density : Double
+  narrow_transmission : Double
+  buildup_transmission : Double
+  buildup_multiplier : Double
+  optical_depth : Double
+} derive(@debug.Debug)
+
+pub(all) struct ShieldingDesign {
+  layers : Array[ShieldingLayer]
+  total_thickness : Double
+  optical_depth : Double
+  transmission : Double
+  meets_target : Bool
+} derive(@debug.Debug)
+
 pub(all) struct ShieldingLayer {
   material : Material
   thickness : Double
 } derive(@debug.Debug)
+pub fn ShieldingLayer::new(Material, Double) -> Self
+
+pub(all) struct SourceConfig {
+  spectrum : EnergySpectrum
+  position : Vector3
+  direction : Vector3
+  shape : BeamShape
+  weight : Double
+} derive(@debug.Debug)
+pub fn SourceConfig::cone(EnergySpectrum, Vector3, Vector3, Double) -> Self
+pub fn SourceConfig::isotropic(EnergySpectrum, Vector3) -> Self
+pub fn SourceConfig::pencil(EnergySpectrum, Vector3, Vector3) -> Self
+pub fn SourceConfig::planar(EnergySpectrum, Vector3, Vector3, Double) -> Self
+pub fn SourceConfig::sample_particle(Self, PRNG) -> Particle
+pub fn SourceConfig::with_weight(Self, Double) -> Self
+
+pub(all) struct TransportEvent {
+  step_index : Int
+  layer_index : Int
+  position : Vector3
+  incoming_energy : Double
+  outgoing_energy : Double
+  deposited_energy : Double
+  interaction : InteractionType
+} derive(@debug.Debug)
+
+pub(all) struct TransportHistory {
+  id : Int
+  status : ParticleStatus
+  initial_energy : Double
+  final_energy : Double
+  path_length : Double
+  deposited_energy : Double
+  events : Array[TransportEvent]
+} derive(@debug.Debug)
+
+pub(all) struct TransportOptions {
+  source : SourceConfig
+  layers : Array[ShieldingLayer]
+  mut histories : Int
+  mut batches : Int
+  seed : Int64
+  energy_cutoff : Double
+  max_steps : Int
+  mut record_histories : Bool
+  mut history_limit : Int
+} derive(@debug.Debug)
+pub fn TransportOptions::defaults(SourceConfig, Array[ShieldingLayer]) -> Self
+pub fn TransportOptions::with_cutoff(Self, Double) -> Self
+pub fn TransportOptions::with_histories(Self, Int) -> Self
+pub fn TransportOptions::with_step_limit(Self, Int) -> Self
+
+pub(all) struct TransportResult {
+  histories : Int
+  transmitted : Int
+  absorbed : Int
+  backscattered : Int
+  cutoff : Int
+  transmission_fraction : Double
+  transmission_sem : Double
+  mean_transmitted_energy : Double
+  mean_deposited_energy : Double
+  energy_deposition : Array[Double]
+  interaction_tallies : Array[InteractionTally]
+  recorded_histories : Array[TransportHistory]
+} derive(@debug.Debug)
+pub fn TransportResult::collision_count_at(Self, Int) -> Int
+pub fn TransportResult::event_count_at(Self, Int) -> Int
+pub fn TransportResult::event_type_count(Self, InteractionType) -> Int
+pub fn TransportResult::histories_with_status(Self, ParticleStatus) -> Array[TransportHistory]
+pub fn TransportResult::history_by_id(Self, Int) -> TransportHistory?
+pub fn TransportResult::history_deposition_statistics(Self) -> OnlineStatistics
+pub fn TransportResult::maximum_deposition_layer(Self) -> (Int, Double)
+pub fn TransportResult::path_statistics(Self) -> OnlineStatistics
+pub fn TransportResult::terminal_fraction(Self) -> Double
+
+pub(all) struct UncertaintyEstimate {
+  samples : Int
+  mean_response : Double
+  standard_deviation : Double
+  lower_95 : Double
+  upper_95 : Double
+  minimum : Double
+  maximum : Double
+} derive(@debug.Debug)
+
+pub(all) struct VarianceReductionConfig {
+  window : WeightWindow
+  russian_roulette : Bool
+  forced_collision : Bool
+  survival_biasing : Bool
+} derive(@debug.Debug)
+pub fn VarianceReductionConfig::defaults() -> Self
 
 pub(all) struct Vector3 {
   x : Double
@@ -114,14 +1066,46 @@ pub(all) struct Vector3 {
   z : Double
 } derive(Eq, @debug.Debug)
 pub fn Vector3::add(Self, Self) -> Self
+pub fn Vector3::clamp(Self, Double) -> Self
+pub fn Vector3::cross(Self, Self) -> Self
+pub fn Vector3::distance(Self, Self) -> Double
 pub fn Vector3::dot(Self, Self) -> Double
 pub fn Vector3::length(Self) -> Double
+pub fn Vector3::length_squared(Self) -> Double
+pub fn Vector3::lerp(Self, Self, Double) -> Self
 pub fn Vector3::new(Double, Double, Double) -> Self
 pub fn Vector3::normalize(Self) -> Self
+pub fn Vector3::reflect(Self, Self) -> Self
 pub fn Vector3::scale(Self, Double) -> Self
+pub fn Vector3::subtract(Self, Self) -> Self
+pub fn Vector3::z_sign(Self) -> Int
 pub fn Vector3::zero() -> Self
+
+pub(all) struct WeightWindow {
+  minimum : Double
+  maximum : Double
+} derive(@debug.Debug)
+pub fn WeightWindow::new(Double, Double) -> Self
+
+pub(all) struct WeightedEstimate {
+  mut histories : Int
+  mut sum_weight : Double
+  mut sum_weight_squared : Double
+  mut sum_energy : Double
+  mut mean_weight : Double
+  mut standard_error : Double
+} derive(@debug.Debug)
+pub fn WeightedEstimate::add(Self, Double, Double) -> Unit
+pub fn WeightedEstimate::effective_sample_size(Self) -> Double
+pub fn WeightedEstimate::new() -> Self
+
+pub(all) struct WeightedParticle {
+  alive : Bool
+  weight : Double
+  split_count : Int
+  roulette_probability : Double
+} derive(@debug.Debug)
 
 // Type aliases
 
 // Traits
-

@@ -2,7 +2,7 @@
 
 ///|
 /// Represents a status of a tracked particle.
-pub enum ParticleStatus {
+pub(all) enum ParticleStatus {
   Active
   Absorbed
   Transmitted
@@ -11,7 +11,7 @@ pub enum ParticleStatus {
 
 ///|
 /// Represents a type of physical interaction during simulation.
-pub enum InteractionType {
+pub(all) enum InteractionType {
   Source
   Photoelectric
   Compton

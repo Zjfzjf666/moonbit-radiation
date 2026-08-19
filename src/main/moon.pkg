@@ -1,9 +1,10 @@
 import {
-  "zhangjunfen/radiation/src/lib",
+  "Zjfzjf666/radiation/src/lib",
   "moonbitlang/core/math",
 }
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
   target: { "all": { } },
 )

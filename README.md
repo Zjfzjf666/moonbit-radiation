@@ -45,7 +45,7 @@ CI 会在 Linux、macOS 和 Windows 上运行全目标检查与测试。若本�
 ### 使用库
 
 ```bash
-moon add Zjfzjf666/radiation@0.2.1
+moon add Zjfzjf666/radiation@0.2.2
 ```
 
 在 MoonBit 包中引入 `Zjfzjf666/radiation/src/lib` 后，可以从预设场景开始：
@@ -108,7 +108,7 @@ src/main/                                    CLI 演示程序
 
 | 场景 | 工具链 | 历史数 | 终端透射 | SEM | 墙钟时间 | 处理速率 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| CLI native，5 cm Pb + 20 cm concrete，Co-60 | `moon 0.1.20260814` / `moonc v0.10.8` | 5,000 | 1.6000% | 0.1422% | 2,464.93 ms | 2,028.46 histories/s |
+| CLI native，5 cm Pb + 20 cm concrete，Co-60 | `moon 0.1.20260819` / `moonc v0.10.9` | 5,000 | 1.6000% | 0.1422% | 4,435.02 ms | 1,127.39 histories/s |
 
 测量命令为 `moon run src/main --target native`，墙钟时间包含 CLI 启动和增量构建，结果会随 CPU、缓存和工具链版本变化。该次运行的终端计数为 transmitted=80、absorbed=4,830、backscattered=90、cutoff=0；解析窄束值为 0.22519%，积累修正值为 1.24162%。
 
@@ -137,6 +137,7 @@ moon test --target native --deny-warn
 
 ```text
 moon version --all
+moonc -v  # CI 拒绝低于 v0.10.9 的编译器
 moon update
 moon check --target all --deny-warn
 moon build --target all --deny-warn

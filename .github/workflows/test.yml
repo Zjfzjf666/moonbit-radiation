@@ -42,6 +42,30 @@ jobs:
       - name: Show toolchain
         run: moon version --all
 
+      - name: Verify minimum MoonBit compiler on Unix
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          version="$(moonc -v | sed -n 's/^v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p')"
+          IFS='.' read -r major minor patch <<< "$version"
+          if [[ -z "$version" ]] || (( major < 0 || (major == 0 && minor < 10) || (major == 0 && minor == 10 && patch < 9) )); then
+            echo "MoonBit compiler >= v0.10.9 required; got ${version:-unknown}"
+            exit 1
+          fi
+
+      - name: Verify minimum MoonBit compiler on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $raw = moonc -v
+          if ($raw -notmatch '^v(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)') {
+            throw "MoonBit compiler >= v0.10.9 required; got $raw"
+          }
+          $version = [version]::Parse("$($matches.major).$($matches.minor).$($matches.patch)")
+          if ($version -lt [version]'0.10.9') {
+            throw "MoonBit compiler >= v0.10.9 required; got $version"
+          }
+
       - name: Resolve dependencies
         run: moon update
 

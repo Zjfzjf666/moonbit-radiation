@@ -23,8 +23,15 @@ jobs:
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
 
       - name: Verify package
+        shell: bash
         run: |
           moon version --all
+          version="$(moonc -v | sed -n 's/^v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\).*/\1/p')"
+          IFS='.' read -r major minor patch <<< "$version"
+          if [[ -z "$version" ]] || (( major < 0 || (major == 0 && minor < 10) || (major == 0 && minor == 10 && patch < 9) )); then
+            echo "MoonBit compiler >= v0.10.9 required; got ${version:-unknown}"
+            exit 1
+          fi
           moon update
           moon check --target all --deny-warn
           moon build --target all --deny-warn
